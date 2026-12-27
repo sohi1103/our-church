@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ef">
-<title>우리 교회</title>
+<title>세계로 2청</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="우리 교회">
+<meta name="apple-mobile-web-app-title" content="세계로 2청">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -1178,7 +1178,7 @@ body.gate-open .gate { display: flex; flex-direction: column; align-items: cente
   <noscript><p style="margin:24px 16px;text-align:center;font-size:14px;color:#4c5d54">자바스크립트를 켜야 사용할 수 있어요.</p></noscript>
 </div>
 <header class="top">
-  <div class="head"><h1>우리 교회</h1><span class="head-tag">2청년회 임원단</span></div>
+  <div class="head"><h1>세계로 2청</h1><span class="head-tag">2청년회 임원단</span></div>
   <div class="syncrow" id="syncrow" hidden>
     <span class="syncdot" id="syncdot" aria-hidden="true"></span>
     <span class="synclabel" id="synclabel" role="status" aria-live="polite">연결 중…</span>
@@ -3798,7 +3798,7 @@ window.__churchAppBoot = function () {
       toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요');
       return;
     }
-    var fileName = '우리교회_' + ym + '_달력.png';
+    var fileName = '세계로2청_' + ym + '_달력.png';
     showCalendarImageModal(dataUrl, fileName, info.title);
   }
   function showCalendarImageModal(dataUrl, fileName, title) {
@@ -4124,7 +4124,7 @@ window.__churchAppBoot = function () {
 
       /* 머리말 */
       y = 50;
-      txt('우리 교회 · 2청년회', PAD + 10, y + 26, fnt(700, 26), '#61726a');
+      txt('세계로 2청 · 2청년회', PAD + 10, y + 26, fnt(700, 26), '#61726a');
       y += 26 + 14;
       txt(info.title, PAD + 10, y + 60, fnt(800, 62), '#4d6b57');
       y += 60 + 12;
@@ -7805,7 +7805,7 @@ function markNode() {
   return box.firstChild;
 }
 function titleBlock(sub) {
-  return [markNode(), h('h1', { cls: 'gate-title', text: '우리 교회' }), h('p', { cls: 'gate-sub', text: sub || '2청년회 임원단' })];
+  return [markNode(), h('h1', { cls: 'gate-title', text: '세계로 2청' }), h('p', { cls: 'gate-sub', text: sub || '2청년회 임원단' })];
 }
 
 function viewLoading(msg) {
