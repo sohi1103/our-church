@@ -440,687 +440,18 @@ select.inp{padding:0 8px;font-size:15px;font-weight:600;background:#fff}
 .reg-meta .r-birth{color:var(--pink-ink);font-weight:800}
 .reg-meta .miss{color:var(--faint);font-weight:600}
 .reg-note{font-size:12.5px;color:var(--faint);font-weight:600;margin:2px 2px 4px}
-/* v40: 경건생활 탭 — 독립 앱 CSS를 .dv-scope 아래로 스코핑해 격리 */
-.dv-scope {
-  --ground: #FFFFFF;
-  --sheet: #FFFFFF;
-  --ink: #18181B;
-  --ink-muted: #71717A;
-  --border: #18181B;
-  --divider: #D4D4D8;
-  --sky: #38A8E8;
-  --sky-soft: #EBF7FE;
-  --today-bg: #F4FAFF;
-  --app-font: 'Gaegu', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  --o-color: #1E9E63;
-  --o-soft: #E8F8F0;
-  --x-color: #E05286;
-  --x-soft: #FFEBF2;
-}
-.dv-scope * {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-.dv-scope, .dv-scope {
-  margin: 0;
-  padding: 0;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--app-font);
-  line-height: 1.35;
-}
-.dv-scope button, .dv-scope input, .dv-scope select, .dv-scope textarea {
-  font-family: inherit;
-}
-.dv-scope .wrap {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 22px 14px calc(130px + env(safe-area-inset-bottom));
-}
-.dv-scope .header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.dv-scope h1 {
-  margin: 0;
-  font-family: inherit;
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-}
-.dv-scope h1.editable-title {
-  outline: none;
-  cursor: text;
-  padding: 0 4px 2px;
-  border-bottom: 1.5px dashed var(--divider);
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.dv-scope h1.editable-title:focus {
-  border-bottom-color: var(--sky);
-  border-bottom-style: solid;
-}
-.dv-scope .week-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.dv-scope .week-btn {
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--divider);
-  background: var(--sheet);
-  color: var(--ink);
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.dv-scope .week-btn:active {
-  transform: scale(0.94);
-  border-color: var(--border);
-}
-.dv-scope .week-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  padding: 0 6px;
-  min-width: 136px;
-  text-align: center;
-}
-.dv-scope .today-pill {
-  border: 1px solid var(--sky);
-  background: transparent;
-  color: var(--sky);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.dv-scope .today-pill[hidden] {
-  display: none;
-}
-.dv-scope .month-pill {
-  border: 1.5px solid var(--divider);
-  background: var(--sheet);
-  color: var(--ink-muted);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
-  cursor: pointer;
-  min-height: 32px;
-}
-.dv-scope .month-pill.active {
-  border-color: var(--sky);
-  color: var(--sky);
-  background: var(--sky-soft);
-}
-.dv-scope .month-drawer {
-  display: none;
-  background: var(--sheet);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-}
-.dv-scope .month-drawer.open {
-  display: block;
-}
-.dv-scope .month-drawer-title {
-  font-family: inherit;
-  font-size: 16px;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-.dv-scope .month-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px 4px;
-}
-.dv-scope .month-stats .count-chip {
-  text-align: center;
-}
-.dv-scope .preview-block {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--divider);
-}
-.dv-scope .grass-week-head {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-  margin-bottom: 4px;
-}
-.dv-scope .grass-week-head span {
-  text-align: center;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-.dv-scope .grass-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-}
-.dv-scope .grass-cell {
-  aspect-ratio: 1 / 1;
-  border-radius: 6px;
-  background: var(--ground);
-  border: 1px solid var(--divider);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 9.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  opacity: 0.7;
-}
-.dv-scope .grass-cell.blank {
-  background: transparent;
-  border: none;
-}
-.dv-scope .grass-cell.lv1 {
-  background: var(--sky-soft);
-  border-color: var(--sky-soft);
-  color: var(--sky);
-  opacity: 1;
-}
-.dv-scope .grass-cell.lv2 {
-  background: #B9E3FA;
-  border-color: #B9E3FA;
-  color: #1B5F86;
-  opacity: 1;
-}
-.dv-scope .grass-cell.lv3 {
-  background: #6FC4F4;
-  border-color: #6FC4F4;
-  color: #FFFFFF;
-  opacity: 1;
-}
-.dv-scope .grass-cell.lv4 {
-  background: var(--sky);
-  border-color: var(--sky);
-  color: #FFFFFF;
-  opacity: 1;
-}
-.dv-scope .grass-cell.today {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
-}
-.dv-scope .sheet {
-  background: var(--sheet);
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 16px;
-}
-.dv-scope .day-row {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  border-bottom: 1.2px solid var(--divider);
-  transition: background 0.18s ease;
-}
-.dv-scope .day-row:last-child {
-  border-bottom: none;
-}
-.dv-scope .day-row.is-today {
-  background: var(--today-bg);
-}
-.dv-scope .day-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 2px;
-  border-right: 1.5px solid var(--border);
-  gap: 2px;
-  transition: background 0.18s ease;
-}
-.dv-scope .day-row.is-all-clear .day-cell {
-  background: var(--sky-soft);
-}
-.dv-scope .day-name-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-.dv-scope .day-name {
-  font-family: inherit;
-  font-size: 18px;
-  color: var(--ink);
-}
-.dv-scope .all-clear-star {
-  width: 13px;
-  height: 13px;
-  color: var(--sky);
-  display: none;
-}
-.dv-scope .day-row.is-all-clear .all-clear-star {
-  display: inline-block;
-}
-.dv-scope .day-date {
-  font-size: 10.5px;
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-.dv-scope .day-row.is-today .day-date {
-  color: var(--sky);
-  font-weight: 700;
-}
-.dv-scope .items-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 2px 6px;
-}
-@media (min-width: 640px) {
-.dv-scope .items-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    padding: 4px 10px;
-  }
-}
-.dv-scope .check-item {
-  appearance: none;
-  border: none;
-  background: transparent;
-  min-height: 44px;
-  padding: 4px 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  cursor: pointer;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  min-width: 0;
-}
-.dv-scope .check-item:active {
-  opacity: 0.65;
-}
-.dv-scope .item-label {
-  white-space: nowrap;
-}
-.dv-scope .box {
-  width: 17px;
-  height: 15px;
-  flex-shrink: 0;
-  border: 1.5px solid var(--border);
-  border-radius: 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-.dv-scope .pen-check {
-  width: 24px;
-  height: 24px;
-  position: absolute;
-  top: -7px;
-  left: -3px;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.12s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-.dv-scope .check-item.checked .pen-check {
-  opacity: 1;
-  transform: scale(1);
-}
-.dv-scope .summary-sheet {
-  background: var(--sheet);
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-}
-@media (min-width: 560px) {
-.dv-scope .summary-sheet {
-    grid-template-columns: 112px minmax(0, 1fr);
-  }
-}
-.dv-scope .summary-left {
-  border-right: 1.5px solid var(--border);
-  padding: 12px 6px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.dv-scope .summary-title {
-  font-family: inherit;
-  font-size: 19px;
-  color: var(--ink);
-}
-.dv-scope .face-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-.dv-scope .face-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  border-radius: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.dv-scope .face-btn:active {
-  opacity: 0.7;
-}
-.dv-scope .miffy-img {
-  width: 72px;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-}
-.dv-scope .summary-right {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.dv-scope .counts-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  padding: 11px 10px;
-  border-bottom: 1.2px solid var(--divider);
-  align-items: center;
-  justify-content: space-around;
-}
-.dv-scope .count-chip {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  display: inline-block;
-  white-space: nowrap;
-}
-.dv-scope .count-num {
-  font-family: inherit;
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--sky);
-  text-align: center;
-  display: inline-block;
-  min-width: 0.7em;
-  line-height: 1.1;
-}
-.dv-scope .extra-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 4px 8px;
-  border-bottom: 1.2px solid var(--divider);
-}
-.dv-scope .extra-row:last-child {
-  border-bottom: none;
-}
-.dv-scope .attend-block {
-  grid-column: 1 / -1;
-  border-top: 1.2px solid var(--divider);
-  padding: 4px 12px 10px;
-}
-.dv-scope .attend-row {
-  padding: 4px 0;
-}
-.dv-scope .attend-row + .attend-row {
-  border-top: 1px dashed var(--divider);
-}
-.dv-scope .attend-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 48px;
-}
-.dv-scope .attend-label {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-.dv-scope .attend-label-reason {
-  display: inline-block;
-  max-width: 100%;
-  font-weight: 400;
-  color: var(--ink-muted);
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-.dv-scope .attend-label-reason[hidden] {
-  display: none;
-}
-.dv-scope .attend-btns {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 6px;
-}
-.dv-scope .attend-btn {
-  appearance: none;
-  min-width: 48px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  background: var(--sheet);
-  color: var(--ink-muted);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.1s, background 0.15s, border-color 0.15s, color 0.15s;
-}
-.dv-scope .attend-btn:active {
-  transform: scale(0.94);
-}
-.dv-scope .attend-btn.o.on {
-  background: var(--o-soft);
-  border-color: var(--o-color);
-  color: var(--o-color);
-}
-.dv-scope .attend-btn.x.on {
-  background: var(--x-soft);
-  border-color: var(--x-color);
-  color: var(--x-color);
-}
-.dv-scope .attend-reason {
-  display: none;
-  padding: 0 0 6px;
-}
-.dv-scope .attend-row.is-x .attend-reason {
-  display: block;
-  animation: reasonIn 0.18s ease;
-}
-@keyframes dv-reasonIn {
-
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-
-}
-.dv-scope .attend-reason input {
-  width: 100%;
-  min-height: 44px;
-  border: 1.5px solid var(--divider);
-  border-radius: 10px;
-  background: var(--sheet);
-  color: var(--ink);
-  font-size: 14px;
-  padding: 8px 12px;
-}
-.dv-scope .attend-reason input::placeholder {
-  color: var(--ink-muted);
-  opacity: 0.85;
-}
-.dv-scope .attend-reason input:focus {
-  outline: none;
-  border-color: var(--x-color);
-  background: var(--x-soft);
-}
-.dv-scope .actions-bar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-}
-.dv-scope .export-preview {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  margin-top: 6px;
-}
-.dv-scope .export-preview.show {
-  display: flex;
-}
-.dv-scope .export-hint {
-  font-size: 12px;
-  color: var(--ink-muted);
-  text-align: center;
-}
-.dv-scope .export-img {
-  width: 100%;
-  max-width: 340px;
-  border: 1.5px solid var(--divider);
-  border-radius: 12px;
-}
-.dv-scope .save-btn {
-  appearance: none;
-  border: 1.5px solid var(--border);
-  background: var(--sheet);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  transition: transform 0.1s, background 0.15s;
-}
-.dv-scope .save-btn:active {
-  transform: scale(0.96);
-  background: var(--sky-soft);
-}
-.dv-scope .glyph {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.dv-scope .style-drawer {
-  display: none;
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  background: var(--sheet);
-  padding: 12px 14px;
-  margin-bottom: 12px;
-}
-.dv-scope .style-drawer.open {
-  display: block;
-}
-.dv-scope .style-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.dv-scope .style-group + .style-group {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--divider);
-}
-.dv-scope .style-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-.dv-scope .color-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.dv-scope .color-dot-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.dv-scope .color-dot-btn span {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  border: 2px solid rgba(0, 0, 0, 0.14);
-  transition: transform 0.12s, box-shadow 0.12s;
-}
-.dv-scope .color-dot-btn.active span {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink);
-}
-.dv-scope .font-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.dv-scope .font-chip {
-  appearance: none;
-  border: 1.5px solid var(--divider);
-  background: var(--sheet);
-  color: var(--ink);
-  min-height: 40px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 14px;
-  cursor: pointer;
-}
-.dv-scope .font-chip.active {
-  border-color: var(--sky);
-  color: var(--sky);
-  background: var(--sky-soft);
-  font-weight: 700;
-}
-
-/* v40: 우리 교회 안에 놓인 경건생활 페이지(.dv-scope)에 맞춘 여백 보정 — 종이 한 장처럼 흰 바탕 */
-.dv-scope{font-family:var(--app-font);font-size:16px;line-height:1.35;background:var(--ground);color:var(--ink);border-radius:18px;border:1px solid var(--line);padding:14px 1px 14px;min-width:0}
-.dv-scope .wrap{max-width:none;margin:0;padding:0}
-.dv-scope .week-bar{flex-wrap:wrap;justify-content:center}
-.dv-scope .actions-bar{margin-top:12px}
-.dv-scope .attend-reason-input{font-family:inherit}
-
+/* v42: 지원금 › 교구지원금 (교구별 지원·사용·잔액 한눈에 · 교구 필터) */
+.stat-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-list{display:flex;flex-direction:column;gap:5px;margin:8px 0 0;min-width:0}
+.pg-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;width:100%;min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:left;min-width:0;-webkit-appearance:none;appearance:none;color:inherit;font:inherit}
+.pg-row:active{background:var(--fill)}
+.pg-row[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pg-nm{grid-column:1;min-width:0;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-bal{grid-column:2;grid-row:1;font-size:13.5px;font-weight:800;text-align:right;white-space:nowrap;color:var(--accent-deep)}
+.pg-bal.zero{color:var(--faint)}
+.pg-bal.neg{color:var(--danger)}
+.pg-detail{grid-column:1 / -1;font-size:11.5px;font-weight:700;color:var(--quiet);display:flex;gap:2px 10px;flex-wrap:wrap;min-width:0}
+.bcal-day{min-height:44px}
 /* ===== PWA gate: 로그인 전 화면(설정 대기·로그인·불러오기)과 동기화 상태 줄 =====
    로그인 전에는 교회 데이터·탭을 아예 그리지 않는다: body.gate-open 이면 .top/.main 숨김 */
 body.gate-open .top, body.gate-open .main { display: none !important; }
@@ -1190,85 +521,6 @@ body.gate-open .gate { display: flex; flex-direction: column; align-items: cente
 <main class="main" id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" hidden></div>
-<template id="dv-tpl"><div class="dv-scope">
-<div class="wrap">
-  <header class="header">
-    <h1 class="editable-title" id="dv-pageTitle" contenteditable="true" spellcheck="false" enterkeyhint="done" aria-label="제목 (고치려면 탭하세요)">경건생활</h1>
-    <div class="week-bar">
-      <button type="button" class="week-btn" id="dv-prevWeek" aria-label="지난주">
-        <svg class="glyph" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-      <span class="week-label" id="dv-weekLabel"></span>
-      <button type="button" class="week-btn" id="dv-nextWeek" aria-label="다음주">
-        <svg class="glyph" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-      <button type="button" class="today-pill" id="dv-goToday" hidden>이번 주</button>
-      <button type="button" class="month-pill" id="dv-monthToggle" aria-expanded="false">월간 누적</button>
-      <button type="button" class="month-pill" id="dv-styleToggle" aria-expanded="false">꾸미기</button>
-    </div>
-  </header>
-
-  <section class="style-drawer" id="dv-styleDrawer" aria-label="색상과 글씨체 설정">
-    <div class="style-group">
-      <div class="style-label">체크 · 강조 색</div>
-      <div class="color-row" id="dv-colorRow"></div>
-    </div>
-    <div class="style-group">
-      <div class="style-label">전체 글씨체</div>
-      <div class="font-row" id="dv-fontRow"></div>
-    </div>
-  </section>
-
-  <section class="month-drawer" id="dv-monthDrawer" aria-label="이번 달 누적">
-    <div class="month-drawer-title" id="dv-monthDrawerTitle"></div>
-    <div class="month-stats" id="dv-monthStats"></div>
-
-    <div class="preview-block">
-      <div class="grass-week-head"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
-      <div class="grass-grid" id="dv-grassGrid"></div>
-    </div>
-  </section>
-
-  <section class="sheet" id="dv-dailySheet" aria-label="요일별 경건생활 체크표"></section>
-
-  <section class="summary-sheet" aria-label="종합">
-    <div class="summary-left">
-      <div class="summary-title">종합</div>
-          <div class="face-wrap">
-      <button type="button" class="face-btn" id="dv-faceBtn" aria-label="얼굴 그림 바꾸기">
-        <img class="miffy-img" src="data:image/png;base64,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" alt="얼굴 그림" id="dv-miffyImg">
-      </button>
-      <input type="file" id="dv-faceInput" accept="image/*" hidden>
-    </div>
-    </div>
-
-    <div class="summary-right">
-      <div class="counts-row" id="dv-countsRow"></div>
-      <div class="extra-row" id="dv-extraRow2"></div>
-    </div>
-
-    <div class="attend-block" id="dv-attendBlock" aria-label="주중 모임 참석"></div>
-  </section>
-
-  <div class="actions-bar">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-      <button type="button" class="save-btn" id="dv-saveImageBtn">
-        <svg class="glyph" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        <span>표 이미지로 저장</span>
-      </button>
-      <button type="button" class="save-btn" id="dv-saveMonthImageBtn">
-        <svg class="glyph" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        <span>한 달 이미지로 저장</span>
-      </button>
-    </div>
-    <div class="export-preview" id="dv-exportPreview">
-      <div class="export-hint">공유 시트가 안 열리면 아래 이미지를 길게 눌러 저장해 주세요</div>
-      <img class="export-img" id="dv-exportImg" alt="저장할 경건생활 표 이미지">
-    </div>
-  </div>
-</div>
-
-</div></template>
 <script>
 /* PWA: 로그인·첫 스냅샷 뒤 어댑터가 이 함수를 호출한다 (바로 실행하지 않음) */
 window.__churchAppBoot = function () {
@@ -1444,6 +696,7 @@ window.__churchAppBoot = function () {
     groups: 'church_groups', members: 'church_members',
     attHist: 'church_attendance_history', attPre: 'church_attendance_',
     care: 'church_absentee_care', cellGrants: 'church_cell_grants',
+    parishGrants: 'church_parish_grants',
     fines: 'church_fines',
     dawn: 'church_friday_dawn_', dawnSteps: 'church_dawn_steps_', dawnRelay: 'church_dawn_relay_', dawnSlogan: 'church_dawn_slogan_',
     task: 'church_task_', roles: 'church_worship_roles_', devUnpaid: 'church_devotion_unpaid_',
@@ -1731,9 +984,11 @@ window.__churchAppBoot = function () {
     birthDayY: '',
     bcalFilter: (function () { var f = ssGet('church_v29_bcalfilter'); return (f === 'bday' || f === 'event' || f === 'both') ? f : 'both'; })(),
     calEventOpen: '',
-    grantSub: ssGet('church_v29_grandsub') || 'fines',
+    grantSub: (function () { var v = ssGet('church_v29_grandsub'); return (v === 'grants' || v === 'fines' || v === 'parish') ? v : 'parish'; })(),
+    parishFilter: ssGet('church_v42_pfilter') || '',
     fineDraft: null,
     grantDraft: null,
+    parishDraft: null,
     eventSub: ssGet('church_v29_eventsub') || 'event',
     eventId: '',
     eventDay: '',
@@ -3315,7 +2570,7 @@ window.__churchAppBoot = function () {
     return wrap;
   }
 
-  /* ================= TAB: 심방·생일 ================= */
+  /* ================= TAB: 심방 · 생일 ================= */
   function visitPlanKey(wk, cellId) { return KEY.visitPlan + wk + '_' + cellId; }
   function loadVisitPlan(wk, cellId) { var p = lsJSON(visitPlanKey(wk, cellId), {}); return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; }
   function bdayKey(ym) { return KEY.bday + ym; }
@@ -4310,13 +3565,7 @@ window.__churchAppBoot = function () {
 
   function renderVisitTab() {
     var wrap = el('div');
-    var sub = el('div', { cls: 'chips' });
-    [['plan', '심방계획'], ['birth', '생일자 명단']].forEach(function (v) {
-      sub.appendChild(el('button', { type: 'button', cls: 'chip', 'aria-pressed': S.visitSub === v[0] ? 'true' : 'false', text: v[1], on: { click: function () { S.visitSub = v[0]; ssSet('church_v29_visitsub', v[0]); render(); } } }));
-    });
-    wrap.appendChild(sub);
-
-    if (S.visitSub === 'plan') {
+    {
       var wk = S.visitWeek;
       wrap.appendChild(weekNav(weekRangeLabel(wk), wk === thisWeekKey() ? '이번 주' : (wk < thisWeekKey() ? '지난 주' : '다음 주'),
         function () { S.visitWeek = dateKey(addDays(parseDateKey(wk), -7)); render(); },
@@ -4488,6 +3737,10 @@ window.__churchAppBoot = function () {
       });
       return wrap;
     }
+  }
+
+  function renderBirthdayTab() {
+    var wrap = el('div');
 
     /* 생일자 명단 · 달력 */
     var ym = S.birthMonth;
@@ -4730,7 +3983,7 @@ window.__churchAppBoot = function () {
         }
       }
     }));
-    fcard.appendChild(el('p', { cls: 'hint' }, '부과한 벌금은 ‘회계·벌금’ 탭 장부에 쌓여요.'));
+    fcard.appendChild(el('p', { cls: 'hint' }, '부과한 벌금은 ‘지원금 › 벌금’ 탭 장부에 쌓여요.'));
     wrap.appendChild(fcard);
     return wrap;
   }
@@ -4879,7 +4132,7 @@ window.__churchAppBoot = function () {
     var inc = 0, spend = 0;
     list.forEach(function (g) { if (g.type === 'spend') spend += g.amount; else inc += g.amount; });
     wrap.appendChild(el('div', { cls: 'card' }, [
-      el('div', { cls: 'card-t' }, ['구역지원금', el('span', { cls: 'sub' }, '회계 김지혜 · 벌금 및 구역지원금')]),
+      el('div', { cls: 'card-t' }, ['구역지원금', el('span', { cls: 'sub' }, '회계 김지혜 · 구역별 지원금')]),
       statsBar([
         { label: '받은 금액', value: fmtWon(inc), cls: 'ok' }, { label: '사용', value: fmtWon(spend), cls: 'bad' },
         { label: '남은 금액', value: fmtWon(inc - spend), cls: 'rate' }
@@ -4950,15 +4203,168 @@ window.__churchAppBoot = function () {
     return wrap;
   }
 
+  /* ================= v42: 교구지원금 ================= */
+  function loadParishGrants() {
+    var raw = lsJSON(KEY.parishGrants, []);
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      out.push({
+        id: str(x.id) || uid('pg'), parishId: str(x.parishId), date: parseDateKey(x.date) ? str(x.date) : todayKey(),
+        type: str(x.type) === 'spend' ? 'spend' : 'grant', reason: str(x.reason).slice(0, 80) || '사유 미입력',
+        amount: Math.max(0, Math.floor(Number(x.amount) || 0)), createdAt: str(x.createdAt) || new Date().toISOString()
+      });
+    });
+    return out;
+  }
+  function saveParishGrants(list) { return lsSetJSON(KEY.parishGrants, list); }
+  function parishGrantRows(list) {
+    var rows = loadGroups().map(function (g) { return { id: g.id, name: g.name, inc: 0, spend: 0 }; });
+    var totals = { inc: 0, spend: 0 };
+    list.forEach(function (x) {
+      var row = null;
+      rows.forEach(function (r) { if (r.id === x.parishId) row = r; });
+      if (!row) { row = { id: x.parishId, name: '교구 미지정', inc: 0, spend: 0 }; rows.push(row); }
+      if (x.type === 'spend') { row.spend += x.amount; totals.spend += x.amount; }
+      else { row.inc += x.amount; totals.inc += x.amount; }
+    });
+    return { rows: rows, totals: totals };
+  }
+  function buildParishGrantText(list) {
+    var d = parishGrantRows(list);
+    var lines = ['*교구지원금 현황* (' + fmtMDKR(todayKey()) + ')'];
+    lines.push('전체: 받은 ' + fmtWon(d.totals.inc) + ' · 사용 ' + fmtWon(d.totals.spend) + ' · 잔액 ' + fmtWon(d.totals.inc - d.totals.spend));
+    d.rows.forEach(function (r) {
+      lines.push('· ' + r.name + ': 받은 ' + fmtWon(r.inc) + ' · 사용 ' + fmtWon(r.spend) + ' · 잔액 ' + fmtWon(r.inc - r.spend));
+    });
+    return lines.join('\n');
+  }
+  function renderParishGrantsView() {
+    var wrap = el('div');
+    var list = loadParishGrants();
+    var data = parishGrantRows(list);
+    var rows = data.rows, totals = data.totals;
+    if (S.parishFilter && !rows.some(function (r) { return r.id === S.parishFilter; })) S.parishFilter = '';
+    function rowName(id) { for (var i = 0; i < rows.length; i++) if (rows[i].id === id) return rows[i].name; return '교구 미지정'; }
+    function balClass(v) { return v < 0 ? 'neg' : (v === 0 ? 'zero' : ''); }
+
+    /* 상단 요약 + 교구별 한눈에(누르면 필터) */
+    var sumCard = el('div', { cls: 'card' });
+    sumCard.appendChild(el('div', { cls: 'card-t' }, ['교구지원금', el('span', { cls: 'sub' }, '회계 김지혜 · 교구별 지원금')]));
+    sumCard.appendChild(statsBar([
+      { label: '받은 금액', value: fmtWon(totals.inc), cls: 'ok' },
+      { label: '사용 금액', value: fmtWon(totals.spend), cls: 'bad' },
+      { label: '잔액', value: fmtWon(totals.inc - totals.spend), cls: 'rate' }
+    ], 'c3'));
+    var plist = el('div', { cls: 'pg-list' });
+    rows.forEach(function (r) {
+      var bal = r.inc - r.spend;
+      var on = S.parishFilter === r.id;
+      plist.appendChild(el('button', {
+        type: 'button', cls: 'pg-row', 'aria-pressed': on ? 'true' : 'false',
+        'aria-label': r.name + ' 받은 ' + fmtWon(r.inc) + ' 사용 ' + fmtWon(r.spend) + ' 잔액 ' + fmtWon(bal) + (on ? ' — 눌러서 전체 보기' : ' — 눌러서 이 교구 내역만 보기'),
+        on: { click: function () { S.parishFilter = on ? '' : r.id; ssSet('church_v42_pfilter', S.parishFilter); render(); } }
+      }, [
+        el('span', { cls: 'pg-nm' }, r.name),
+        el('span', { cls: 'pg-bal ' + balClass(bal) }, '잔액 ' + fmtWon(bal)),
+        el('span', { cls: 'pg-detail' }, [el('span', null, '받은 ' + fmtWon(r.inc)), el('span', null, '사용 ' + fmtWon(r.spend))])
+      ]));
+    });
+    sumCard.appendChild(plist);
+    sumCard.appendChild(el('p', { cls: 'hint' }, '교구를 누르면 그 교구 내역만 보여요. 다시 누르면 전체로 돌아와요.'));
+    sumCard.appendChild(el('div', { cls: 'btn-row', style: 'margin-top:8px' }, [
+      el('button', { type: 'button', cls: 'btn soft', text: '카톡 복사', on: { click: function () { copyToClipboard(buildParishGrantText(loadParishGrants()), '교구지원금 현황을 복사했어요'); } } })
+    ]));
+    wrap.appendChild(sumCard);
+
+    /* 기록 */
+    var ac = el('div', { cls: 'card' });
+    ac.appendChild(el('div', { cls: 'card-t' }, ['교구 지원금 기록', el('span', { cls: 'sub' }, '+ 받은 금액 · − 사용 금액')]));
+    ac.appendChild(el('div', { cls: 'btn-row', style: 'margin-top:0' }, [
+      el('button', { type: 'button', cls: 'btn small soft', text: '+ 받은 금액', on: { click: function () { S.parishDraft = { type: 'grant', parishId: S.parishFilter || (rows[0] || {}).id || '', amount: '', reason: '' }; render(); } } }),
+      el('button', { type: 'button', cls: 'btn small soft', text: '− 사용 금액', on: { click: function () { S.parishDraft = { type: 'spend', parishId: S.parishFilter || (rows[0] || {}).id || '', amount: '', reason: '' }; render(); } } })
+    ]));
+    if (S.parishDraft) {
+      var pd = S.parishDraft;
+      var form = el('div', { style: 'margin-top:8px' });
+      form.appendChild(el('div', { cls: 'sec-t' }, pd.type === 'spend' ? '사용 금액 추가' : '받은 금액 추가'));
+      var pSel = el('select', { cls: 'inp', 'aria-label': '교구', style: 'margin-bottom:5px' });
+      rows.forEach(function (r) { var o = el('option', { value: r.id }, r.name); if (pd.parishId === r.id) o.selected = true; pSel.appendChild(o); });
+      var aIn = el('input', { type: 'number', cls: 'inp', placeholder: '금액 (원)', 'aria-label': '교구 지원금 금액', inputmode: 'numeric', min: '0', style: 'margin-bottom:5px' });
+      aIn.value = pd.amount;
+      var rIn = el('input', { type: 'text', cls: 'inp', placeholder: '사유 (예: 교구 모임 식사, 간식)', 'aria-label': '교구 지원금 사유', maxlength: '60', autocomplete: 'off', style: 'margin-bottom:5px' });
+      rIn.value = pd.reason;
+      var dIn = el('input', { type: 'date', cls: 'inp', 'aria-label': '교구 지원금 날짜', style: 'margin-bottom:6px' });
+      dIn.value = todayKey();
+      form.appendChild(pSel); form.appendChild(aIn); form.appendChild(rIn); form.appendChild(dIn);
+      form.appendChild(el('div', { cls: 'btn-row', style: 'margin-top:0' }, [
+        el('button', { type: 'button', cls: 'btn small', text: '취소', on: { click: function () { S.parishDraft = null; render(); } } }),
+        el('button', {
+          type: 'button', cls: 'btn small primary', text: '저장',
+          on: {
+            click: function () {
+              var amt = Math.floor(Number(aIn.value) || 0);
+              if (!pSel.value) { toast('교구를 골라 주세요'); pSel.focus(); return; }
+              if (amt <= 0) { toast('금액을 적어 주세요'); aIn.focus(); return; }
+              var gl = loadParishGrants();
+              gl.push({ id: uid('pg'), parishId: pSel.value, date: dIn.value || todayKey(), type: pd.type, reason: rIn.value.trim() || (pd.type === 'spend' ? '사용' : '지원금'), amount: amt, createdAt: new Date().toISOString() });
+              saveParishGrants(gl); S.parishDraft = null; toast('교구 지원금 기록을 저장했어요'); render();
+            }
+          }
+        })
+      ]));
+      ac.appendChild(form);
+    }
+    wrap.appendChild(ac);
+
+    /* 내역 목록 */
+    var shown = list.filter(function (x) { return !S.parishFilter || x.parishId === S.parishFilter; });
+    if (!list.length) wrap.appendChild(el('div', { cls: 'empty' }, '아직 교구지원금 기록이 없어요.'));
+    else if (!shown.length) wrap.appendChild(el('div', { cls: 'empty' }, rowName(S.parishFilter) + '에는 아직 기록이 없어요.'));
+    else {
+      var lc = el('div', { cls: 'card' });
+      lc.appendChild(el('div', { cls: 'card-t' }, ['교구 지원금 내역', el('span', { cls: 'sub' }, (S.parishFilter ? rowName(S.parishFilter) : '전체') + ' · 최신순')]));
+      shown.slice().sort(function (a, b) { return (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.createdAt < b.createdAt ? 1 : -1)); }).forEach(function (g) {
+        var isSpend = g.type === 'spend';
+        var pn = rowName(g.parishId);
+        lc.appendChild(el('div', { cls: 'entry' }, [
+          el('div', { cls: 'entry-top' }, [
+            el('div', { cls: 'entry-main' }, [
+              el('div', { style: 'display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0' }, [el('span', { cls: 'badge neutral' }, pn), el('b', { style: 'overflow-wrap:anywhere' }, g.reason)]),
+              el('small', null, fmtMDKR(g.date))
+            ]),
+            el('div', { cls: 'entry-amt ' + (isSpend ? 'minus' : 'plus') }, (isSpend ? '−' : '+') + fmtWon(g.amount))
+          ]),
+          el('div', { cls: 'entry-actions' }, [
+            el('button', {
+              type: 'button', cls: 'chip small', text: '삭제',
+              on: {
+                click: function () {
+                  askConfirm('교구 지원금 기록을 삭제할까요?', pn + ' · ' + (isSpend ? '−' : '+') + fmtWon(g.amount) + ' 삭제', '삭제', function () {
+                    saveParishGrants(loadParishGrants().filter(function (x) { return x.id !== g.id; })); render();
+                  }, true);
+                }
+              }
+            })
+          ])
+        ]));
+      });
+      wrap.appendChild(lc);
+    }
+    return wrap;
+  }
+
   function renderMoneyTab() {
     var wrap = el('div');
     var sub = el('div', { cls: 'chips' });
-    [['fines', '벌금 장부'], ['grants', '구역지원금']].forEach(function (v) {
-      sub.appendChild(el('button', { type: 'button', cls: 'chip', 'aria-pressed': S.grantSub === v[0] ? 'true' : 'false', text: v[1], on: { click: function () { S.grantSub = v[0]; ssSet('church_v29_grandsub', v[0]); render(); } } }));
+    [['parish', '교구지원금'], ['grants', '구역지원금'], ['fines', '벌금']].forEach(function (v) {
+      sub.appendChild(el('button', { type: 'button', cls: 'chip', 'aria-pressed': S.grantSub === v[0] ? 'true' : 'false', text: v[1], on: { click: function () { S.grantSub = v[0]; S.fineDraft = null; S.grantDraft = null; S.parishDraft = null; ssSet('church_v29_grandsub', v[0]); render(); } } }));
     });
     wrap.appendChild(sub);
     if (S.grantSub === 'grants') wrap.appendChild(renderGrantsView());
-    else wrap.appendChild(renderFinesView());
+    else if (S.grantSub === 'fines') wrap.appendChild(renderFinesView());
+    else wrap.appendChild(renderParishGrantsView());
     return wrap;
   }
 
@@ -6388,7 +5794,7 @@ window.__churchAppBoot = function () {
       el('div', { cls: 'progress', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + pct + '%' }) ])
     ]));
     sum.appendChild(el('p', { cls: 'reg-note', style: 'margin:6px 0 0' }, 'MBTI ' + comp.mbti + '/' + all.length + ' · 직업 ' + comp.job + '/' + all.length + ' · 세례 ' + comp.baptism + '/' + all.length + ' · 메모 ' + comp.memo + '/' + all.length));
-    sum.appendChild(el('p', { cls: 'hint' }, '생년월일을 입력하면 ‘심방·생일 › 생일자 명단’ 달력과 생일자 이미지 카드에 바로 반영돼요.'));
+    sum.appendChild(el('p', { cls: 'hint' }, '생년월일을 입력하면 ‘생일’ 탭 달력과 생일자 이미지 카드에 바로 반영돼요.'));
 
     /* 검색 · 교구/구역 필터 · 미입력 필터 */
     var filterCard = el('div', { cls: 'card' });
@@ -6511,1065 +5917,10 @@ window.__churchAppBoot = function () {
     return wrap;
   }
 
-  /* ================= v40: TAB 경건생활 =================
-     독립 `경건생활` 앱의 화면·기능을 그대로 옮겨 `.dv-scope` 안에 격리했다.
-     · 모든 요소 id 는 `dv-` 접두사, 모든 CSS 선택자는 `.dv-scope` 아래에서만 적용된다.
-     · 저장 키는 독립 앱과 같은 `devotion_*` (우리 교회의 `church_*` 키와 겹치지 않음).
-     · 저장은 우리 교회의 lsGet/lsSet/lsDel 을 거쳐, PWA(Firestore 동기화)에서도 그대로 동작한다. */
-  var Devotion = (function () {
-    var scope = null;
-    function dvId(id) { return scope.querySelector('#dv-' + id); }
-    function init(scopeEl) {
-      scope = scopeEl;
-  const DAYS = [
-    { key: 'mon', label: '월' },
-    { key: 'tue', label: '화' },
-    { key: 'wed', label: '수' },
-    { key: 'thu', label: '목' },
-    { key: 'fri', label: '금' },
-    { key: 'sat', label: '토' },
-    { key: 'sun', label: '주일' }
-  ];
-
-  const DAILY_ITEMS = [
-    { key: 'dawn', label: '새벽기도' },
-    { key: 'qt', label: '큐티' },
-    { key: 'word', label: '말씀' },
-    { key: 'proverbs', label: '잠언' },
-    { key: 'thanks_am', label: '오전 감사' },
-    { key: 'thanks_pm', label: '오후 감사' }
-  ];
-
-  // 주중 모임 참석 O/X와 불참 사유 (기존 체크 키는 O 상태로 이어받음)
-  const ATTEND_ITEMS = [
-    { key: 'friday', label: '금요새기', legacy: 'extra_fri_dawn' },
-    { key: 'wed', label: '수요예배', legacy: 'extra_wed_service' },
-    { key: 'disciple', label: '제자반', legacy: 'extra_discipleship' }
-  ];
-
-  const EXTRA_ROW_2 = [
-    { key: 'memory', label: '말씀암송' },
-    { key: 'youth2', label: '2청자리' }
-  ];
-
-  const PEN_SVG = '<svg class="pen-check" viewBox="0 0 28 28" fill="none" aria-hidden="true">' +
-    '<path d="M4.5 14.5 C8 19.5, 10 22, 11.2 22.8 C14.5 15.8, 19 9, 25.5 3.5" ' +
-    'stroke="var(--sky)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  const STAR_SVG = '<svg class="all-clear-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-    '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
-
-  function getMonday(d) {
-    const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    const day = dt.getDay();
-    const diff = day === 0 ? -6 : 1 - day;
-    dt.setDate(dt.getDate() + diff);
-    return dt;
-  }
-
-  function fmtKey(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return y + '-' + m + '-' + day;
-  }
-
-  function fmtShort(d) {
-    return (d.getMonth() + 1) + '/' + d.getDate();
-  }
-
-  function addDays(d, n) {
-    const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    dt.setDate(dt.getDate() + n);
-    return dt;
-  }
-
-  const today = new Date();
-  const todayKey = fmtKey(today);
-  const currentMonday = getMonday(today);
-  const currentWeekKey = fmtKey(currentMonday);
-
-  let activeMonday = new Date(currentMonday.getTime());
-
-  const dailySheet = dvId('dailySheet');
-  const countsRow = dvId('countsRow');
-  const extraRow2 = dvId('extraRow2');
-  const attendBlock = dvId('attendBlock');
-  const weekLabel = dvId('weekLabel');
-  const goTodayBtn = dvId('goToday');
-
-  const TITLE_KEY = 'devotion_title';
-  const DEFAULT_TITLE = '경건생활';
-  const pageTitle = dvId('pageTitle');
-
-  function applyTitle() {
-    let t = (pageTitle.textContent || '').replace(/\s+/g, ' ').trim();
-    if (t.length > 16) t = t.slice(0, 16);
-    if (!t) t = DEFAULT_TITLE;
-    pageTitle.textContent = t;
-    lsSet(TITLE_KEY, t);
-  }
-
-  (function initTitle() {
-    const savedTitle = lsGet(TITLE_KEY);
-    if (savedTitle) pageTitle.textContent = savedTitle;
-  })();
-
-  pageTitle.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      pageTitle.blur();
-    }
-  });
-
-  pageTitle.addEventListener('blur', applyTitle);
-
-  const FACE_KEY = 'devotion_face';
-  const COLOR_KEY = 'devotion_color';
-  const FONT_KEY = 'devotion_font';
-
-  const COLOR_THEMES = [
-    { id: 'sky', label: '하늘', light: '#38A8E8', softLight: '#EBF7FE', todayLight: '#F4FAFF', dark: '#55B9F3', softDark: '#1B3142', todayDark: '#1E2936' },
-    { id: 'pink', label: '분홍', light: '#E05286', softLight: '#FFEBF2', todayLight: '#FFF5F8', dark: '#FF80AE', softDark: '#3E202D', todayDark: '#2E1A23' },
-    { id: 'violet', label: '보라', light: '#7C4DFF', softLight: '#F2ECFF', todayLight: '#F7F3FF', dark: '#A78BFA', softDark: '#2C2246', todayDark: '#231D36' },
-    { id: 'green', label: '초록', light: '#1E9E63', softLight: '#E8F8F0', todayLight: '#F2FBF6', dark: '#4ADE80', softDark: '#1B3829', todayDark: '#182B22' },
-    { id: 'orange', label: '주황', light: '#E66A1F', softLight: '#FFF1E6', todayLight: '#FFF7F0', dark: '#FB923C', softDark: '#3D2618', todayDark: '#2E2016' },
-    { id: 'ink', label: '검정', light: '#27272A', softLight: '#F4F4F5', todayLight: '#FAFAFA', dark: '#E4E4E7', softDark: '#27272A', todayDark: '#202024' }
-  ];
-
-  // 꾸미기에서 고른 글씨체 하나가 앱 전체(버튼·입력칸·달력·요약까지)에 적용된다.
-  // 모두 기기/미니앱에서 지원하는 글씨체 이름이다.
-  const FONT_THEMES = [
-    { id: 'gaegu', label: '개구쟁이', family: "'Gaegu', 'Pretendard', sans-serif", exportFont: '"Gaegu", "Pretendard", sans-serif' },
-    { id: 'jua', label: '동글동글', family: "'Jua', 'Pretendard', sans-serif", exportFont: '"Jua", "Pretendard", sans-serif' },
-    { id: 'nanumpen', label: '손펜', family: "'Nanum Pen', 'Pretendard', sans-serif", exportFont: '"Nanum Pen", "Pretendard", sans-serif' },
-    { id: 'pretendard', label: '깔끔고딕', family: "'Pretendard', -apple-system, sans-serif", exportFont: '"Pretendard", sans-serif' },
-    { id: 'hahmlet', label: '명조', family: "'Hahmlet', serif", exportFont: '"Hahmlet", serif' },
-    { id: 'kirang', label: '키랑', family: "'Kirang Haerang', 'Pretendard', sans-serif", exportFont: '"Kirang Haerang", "Pretendard", sans-serif' }
-  ];
-
-  let activeColor = COLOR_THEMES[0];
-  let activeFont = FONT_THEMES[0];
-
-  function applyColorTheme(id, save) {
-    const found = COLOR_THEMES.find(function(c) { return c.id === id; }) || COLOR_THEMES[0];
-    activeColor = found;
-    // v40: 우리 교회는 밝은 테마 하나만 쓴다 — 휴대폰 다크 모드에서도 종이 흰 바탕을 유지한다.
-    const root = scope.style;
-    root.setProperty('--sky', found.light);
-    root.setProperty('--sky-soft', found.softLight);
-    root.setProperty('--today-bg', found.todayLight);
-    if (save) lsSet(COLOR_KEY, found.id);
-    scope.querySelectorAll('.color-dot-btn').forEach(function(btn) {
-      btn.classList.toggle('active', btn.dataset.color === found.id);
-    });
-  }
-
-  function normalizeFontId(id) {
-    // 예전에 저장된 'default'는 이제 전체 글씨체 '개구쟁이(Gaegu)'로 이어진다.
-    if (!id || id === 'default') return 'gaegu';
-    return FONT_THEMES.some(function(f) { return f.id === id; }) ? id : 'gaegu';
-  }
-
-  function applyFontTheme(id, save) {
-    const found = FONT_THEMES.find(function(f) { return f.id === normalizeFontId(id); }) || FONT_THEMES[0];
-    activeFont = found;
-    scope.style.setProperty('--app-font', found.family);
-    if (save) lsSet(FONT_KEY, found.id);
-    scope.querySelectorAll('.font-chip').forEach(function(btn) {
-      btn.classList.toggle('active', btn.dataset.font === found.id);
-    });
-  }
-
-  (function initStyleControls() {
-    const colorRow = dvId('colorRow');
-    COLOR_THEMES.forEach(function(c) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'color-dot-btn';
-      btn.dataset.color = c.id;
-      btn.setAttribute('aria-label', c.label);
-      const dot = document.createElement('span');
-      dot.style.background = c.light;
-      btn.appendChild(dot);
-      btn.addEventListener('click', function() { applyColorTheme(c.id, true); });
-      colorRow.appendChild(btn);
-    });
-
-    const fontRow = dvId('fontRow');
-    FONT_THEMES.forEach(function(f) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'font-chip';
-      btn.dataset.font = f.id;
-      btn.textContent = f.label;
-      btn.style.fontFamily = f.family;
-      btn.addEventListener('click', function() { applyFontTheme(f.id, true); });
-      fontRow.appendChild(btn);
-    });
-
-    applyColorTheme(lsGet(COLOR_KEY) || 'sky', false);
-    applyFontTheme(lsGet(FONT_KEY) || 'gaegu', false);
-  })();
-
-  const faceBtn = dvId('faceBtn');
-  const faceInput = dvId('faceInput');
-  const faceImg = dvId('miffyImg');
-
-  (function initFace() {
-    const savedFace = lsGet(FACE_KEY);
-    if (savedFace) faceImg.src = savedFace;
-  })();
-
-  faceBtn.addEventListener('click', function() {
-    faceInput.click();
-  });
-
-  faceInput.addEventListener('change', function() {
-    const file = faceInput.files && faceInput.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function() {
-      const picked = new Image();
-      picked.onload = function() {
-        const max = 320;
-        const ratio = Math.min(1, max / Math.max(picked.width, picked.height));
-        const cw = Math.max(1, Math.round(picked.width * ratio));
-        const ch = Math.max(1, Math.round(picked.height * ratio));
-        const canvas = document.createElement('canvas');
-        canvas.width = cw;
-        canvas.height = ch;
-        const cctx = canvas.getContext('2d');
-        cctx.drawImage(picked, 0, 0, cw, ch);
-        try {
-          let out = canvas.toDataURL('image/png');
-          if (out.length > 600000) out = canvas.toDataURL('image/jpeg', 0.82);
-          lsSet(FACE_KEY, out);
-          faceImg.src = out;
-        } catch (e) {}
-      };
-      picked.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-    faceInput.value = '';
-  });
-
-  function storageKey(weekKey, part) {
-    return 'devotion_' + weekKey + '_' + part;
-  }
-
-  function isChecked(key) {
-    return lsGet(key) === '1';
-  }
-
-  function toggleKey(key) {
-    if (isChecked(key)) {
-      lsDel(key);
-      return false;
-    } else {
-      lsSet(key, '1');
-      return true;
-    }
-  }
-
-  // 주중 모임 참석: devotion_<weekKey>_attend_<key> = 'O' | 'X' | 'N'(선택 해제)
-  // 불참 사유: devotion_<weekKey>_attend_<key>_reason (O로 바뀌어도 지우지 않고 보존)
-  function attendKey(weekKey, itemKey) {
-    return storageKey(weekKey, 'attend_' + itemKey);
-  }
-
-  function attendReasonKey(weekKey, itemKey) {
-    return storageKey(weekKey, 'attend_' + itemKey + '_reason');
-  }
-
-  function getAttend(weekKey, item) {
-    const v = lsGet(attendKey(weekKey, item.key));
-    if (v === 'O' || v === 'X') return v;
-    if (v !== null) return ''; // 'N' 등: 사용자가 직접 해제한 상태
-    // 예전 체크표에서 체크해 둔 기록은 참석(O)으로 이어받는다.
-    if (item.legacy && isChecked(storageKey(weekKey, item.legacy))) return 'O';
-    return '';
-  }
-
-  function isDayAllClear(weekKey, dayKey) {
-    return DAILY_ITEMS.every(function(item) {
-      return isChecked(storageKey(weekKey, dayKey + '_' + item.key));
-    });
-  }
-
-  function getCounts(weekKey) {
-    const counts = { dawn: 0, qt: 0, word: 0, proverbs: 0, thanks: 0 };
-    DAYS.forEach(function(day) {
-      if (isChecked(storageKey(weekKey, day.key + '_dawn'))) counts.dawn++;
-      if (isChecked(storageKey(weekKey, day.key + '_qt'))) counts.qt++;
-      if (isChecked(storageKey(weekKey, day.key + '_word'))) counts.word++;
-      if (isChecked(storageKey(weekKey, day.key + '_proverbs'))) counts.proverbs++;
-      if (isChecked(storageKey(weekKey, day.key + '_thanks_am'))) counts.thanks++;
-      if (isChecked(storageKey(weekKey, day.key + '_thanks_pm'))) counts.thanks++;
-    });
-    return counts;
-  }
-
-  const monthToggle = dvId('monthToggle');
-  const monthDrawer = dvId('monthDrawer');
-  const monthDrawerTitle = dvId('monthDrawerTitle');
-  const monthStats = dvId('monthStats');
-  const grassGrid = dvId('grassGrid');
-
-  function renderPreview() {
-    const refDate = addDays(activeMonday, 3);
-    const firstOfMonth = new Date(refDate.getFullYear(), refDate.getMonth(), 1);
-    const lastOfMonth = new Date(refDate.getFullYear(), refDate.getMonth() + 1, 0);
-
-    let cells = '';
-    const lead = (firstOfMonth.getDay() + 6) % 7;
-    for (let i = 0; i < lead; i++) {
-      cells += '<span class="grass-cell blank"></span>';
-    }
-    for (let d = new Date(firstOfMonth.getTime()); d <= lastOfMonth; d = addDays(d, 1)) {
-      const mKey = fmtKey(getMonday(d));
-      const dayKey = DAYS[(d.getDay() + 6) % 7].key;
-      let n = 0;
-      DAILY_ITEMS.forEach(function(it) {
-        if (isChecked(storageKey(mKey, dayKey + '_' + it.key))) n++;
-      });
-      let level = 0;
-      if (n > 0) level = 1;
-      if (n >= 3) level = 2;
-      if (n >= 5) level = 3;
-      if (isDayAllClear(mKey, dayKey)) level = 4;
-      const isToday = fmtKey(d) === todayKey;
-      cells += '<span class="grass-cell lv' + level + (isToday ? ' today' : '') + '">' + d.getDate() + '</span>';
-    }
-    grassGrid.innerHTML = cells;
-  }
-
-  function renderMonthStats() {
-    const refDate = addDays(activeMonday, 3);
-    const targetYear = refDate.getFullYear();
-    const targetMonth = refDate.getMonth();
-    monthDrawerTitle.textContent = (targetMonth + 1) + '월 누적 기록';
-
-    const totals = { dawn: 0, qt: 0, word: 0, proverbs: 0, thanks: 0, allClear: 0 };
-    const firstOfMonth = new Date(targetYear, targetMonth, 1);
-    const lastOfMonth = new Date(targetYear, targetMonth + 1, 0);
-
-    for (let d = new Date(firstOfMonth.getTime()); d <= lastOfMonth; d = addDays(d, 1)) {
-      const mKey = fmtKey(getMonday(d));
-      const dayIdx = (d.getDay() + 6) % 7;
-      const dayKey = DAYS[dayIdx].key;
-      if (isChecked(storageKey(mKey, dayKey + '_dawn'))) totals.dawn++;
-      if (isChecked(storageKey(mKey, dayKey + '_qt'))) totals.qt++;
-      if (isChecked(storageKey(mKey, dayKey + '_word'))) totals.word++;
-      if (isChecked(storageKey(mKey, dayKey + '_proverbs'))) totals.proverbs++;
-      if (isChecked(storageKey(mKey, dayKey + '_thanks_am'))) totals.thanks++;
-      if (isChecked(storageKey(mKey, dayKey + '_thanks_pm'))) totals.thanks++;
-      if (isDayAllClear(mKey, dayKey)) totals.allClear++;
-    }
-
-    const items = [
-      { label: '새벽기도', val: totals.dawn },
-      { label: '큐티', val: totals.qt },
-      { label: '말씀', val: totals.word },
-      { label: '잠언', val: totals.proverbs },
-      { label: '감사', val: totals.thanks },
-      { label: '올클리어', val: totals.allClear, suffix: '일' }
-    ];
-    monthStats.innerHTML = items.map(function(it) {
-      return countChipHtml(it.label, it.val, it.suffix);
-    }).join('');
-
-    renderPreview();
-  }
-
-  function countChipHtml(label, val, suffix) {
-    return '<span class="count-chip">' + label + ' (<span class="count-num">' + val + '</span>' + (suffix || '') + ')</span>';
-  }
-
-  function renderCounts(weekKey) {
-    const counts = getCounts(weekKey);
-    const list = [
-      { label: '새벽기도', val: counts.dawn },
-      { label: '큐티', val: counts.qt },
-      { label: '말씀', val: counts.word },
-      { label: '잠언', val: counts.proverbs },
-      { label: '감사', val: counts.thanks }
-    ];
-
-    countsRow.innerHTML = list.map(function(item) {
-      return countChipHtml(item.label, item.val);
-    }).join('');
-
-    if (monthDrawer.classList.contains('open')) {
-      renderMonthStats();
-    }
-  }
-
-  function buildCheckItem(k, label) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'check-item' + (isChecked(k) ? ' checked' : '');
-    btn.setAttribute('aria-pressed', isChecked(k) ? 'true' : 'false');
-    btn.innerHTML = '<span class="item-label">' + label + '</span>' +
-      '<span class="box">' + PEN_SVG + '</span>';
-    return btn;
-  }
-
-  function renderAttend(weekKey) {
-    attendBlock.innerHTML = '';
-    ATTEND_ITEMS.forEach(function(item) {
-      const state = getAttend(weekKey, item);
-
-      const row = document.createElement('div');
-      row.className = 'attend-row' + (state === 'X' ? ' is-x' : '');
-      row.dataset.attend = item.key;
-
-      const head = document.createElement('div');
-      head.className = 'attend-head';
-
-      const label = document.createElement('span');
-      label.className = 'attend-label';
-      const labelName = document.createElement('span');
-      labelName.className = 'attend-label-name';
-      labelName.textContent = item.label;
-      const labelReason = document.createElement('span');
-      labelReason.className = 'attend-label-reason';
-      labelReason.hidden = true;
-      label.appendChild(labelName);
-      label.appendChild(labelReason);
-
-      function updateLabelReason(rawText) {
-        const shown = state === 'X' ? String(rawText || '').trim() : '';
-        if (shown) {
-          labelReason.textContent = ' (' + shown + ')';
-          labelReason.hidden = false;
-        } else {
-          labelReason.textContent = '';
-          labelReason.hidden = true;
-        }
-      }
-
-      const btns = document.createElement('div');
-      btns.className = 'attend-btns';
-      ['O', 'X'].forEach(function(v) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'attend-btn ' + v.toLowerCase() + (state === v ? ' on' : '');
-        btn.textContent = v;
-        btn.dataset.value = v;
-        btn.setAttribute('aria-label', item.label + (v === 'O' ? ' 참석' : ' 불참'));
-        btn.setAttribute('aria-pressed', state === v ? 'true' : 'false');
-        btn.addEventListener('click', function() {
-          const cur = getAttend(weekKey, item);
-          const next = cur === v ? '' : v;
-          // 해제할 때도 'N'을 남겨서 예전 체크 기록으로 되살아나지 않게 한다.
-          lsSet(attendKey(weekKey, item.key), next || 'N');
-          renderAttend(weekKey);
-        });
-        btns.appendChild(btn);
-      });
-
-      head.appendChild(label);
-      head.appendChild(btns);
-      row.appendChild(head);
-
-      const reasonWrap = document.createElement('div');
-      reasonWrap.className = 'attend-reason';
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.maxLength = 80;
-      input.className = 'attend-reason-input';
-      input.placeholder = '불참 사유를 적어 주세요';
-      input.setAttribute('aria-label', item.label + ' 불참 사유');
-      input.value = lsGet(attendReasonKey(weekKey, item.key)) || '';
-      updateLabelReason(input.value);
-      input.addEventListener('input', function() {
-        const rk = attendReasonKey(weekKey, item.key);
-        if (input.value) lsSet(rk, input.value);
-        else lsDel(rk);
-        updateLabelReason(input.value);
-      });
-      reasonWrap.appendChild(input);
-      row.appendChild(reasonWrap);
-
-      attendBlock.appendChild(row);
-    });
-  }
-
-  function render() {
-    const weekKey = fmtKey(activeMonday);
-    const sundayDate = addDays(activeMonday, 6);
-    weekLabel.textContent = fmtShort(activeMonday) + '(월) ~ ' + fmtShort(sundayDate) + '(일)';
-    goTodayBtn.hidden = (weekKey === currentWeekKey);
-
-    dailySheet.innerHTML = '';
-    DAYS.forEach(function(day, idx) {
-      const dateObj = addDays(activeMonday, idx);
-      const dateKey = fmtKey(dateObj);
-      const allClear = isDayAllClear(weekKey, day.key);
-
-      const row = document.createElement('div');
-      row.className = 'day-row' +
-        (dateKey === todayKey ? ' is-today' : '') +
-        (allClear ? ' is-all-clear' : '');
-
-      const dayCell = document.createElement('div');
-      dayCell.className = 'day-cell';
-      dayCell.innerHTML = '<span class="day-name-row"><span class="day-name">' + day.label + '</span>' + STAR_SVG + '</span>' +
-        '<span class="day-date">' + fmtShort(dateObj) + '</span>';
-
-      const grid = document.createElement('div');
-      grid.className = 'items-grid';
-
-      DAILY_ITEMS.forEach(function(item) {
-        const k = storageKey(weekKey, day.key + '_' + item.key);
-        const btn = buildCheckItem(k, item.label);
-        btn.addEventListener('click', function() {
-          const now = toggleKey(k);
-          btn.classList.toggle('checked', now);
-          btn.setAttribute('aria-pressed', now ? 'true' : 'false');
-          row.classList.toggle('is-all-clear', isDayAllClear(weekKey, day.key));
-          renderCounts(weekKey);
-        });
-        grid.appendChild(btn);
-      });
-
-      row.appendChild(dayCell);
-      row.appendChild(grid);
-      dailySheet.appendChild(row);
-    });
-
-    renderAttend(weekKey);
-
-    extraRow2.innerHTML = '';
-    EXTRA_ROW_2.forEach(function(item) {
-      const k = storageKey(weekKey, 'extra_' + item.key);
-      const btn = buildCheckItem(k, item.label);
-      btn.addEventListener('click', function() {
-        const now = toggleKey(k);
-        btn.classList.toggle('checked', now);
-        btn.setAttribute('aria-pressed', now ? 'true' : 'false');
-      });
-      extraRow2.appendChild(btn);
-    });
-
-    renderCounts(weekKey);
-    if (monthDrawer.classList.contains('open')) {
-      renderMonthStats();
-    }
-  }
-
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function drawSkyCheck(ctx, bx, by, bw, bh) {
-    ctx.save();
-    ctx.strokeStyle = activeColor.light;
-    ctx.lineWidth = 4.2;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(bx - 1, by + bh * 0.45);
-    ctx.quadraticCurveTo(bx + bw * 0.35, by + bh * 0.95, bx + bw * 0.48, by + bh * 0.98);
-    ctx.quadraticCurveTo(bx + bw * 0.85, by + bh * 0.25, bx + bw + 7, by - 7);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function downloadCanvasPng(canvas, fileName) {
-    const dataUrl = canvas.toDataURL('image/png');
-    const previewBox = dvId('exportPreview');
-    const previewImg = dvId('exportImg');
-    if (previewImg && previewBox) {
-      previewImg.src = dataUrl;
-      previewBox.classList.add('show');
-    }
-
-    // Synchronous dataURL -> Blob conversion so a.click() runs inside the tap gesture
-    try {
-      const byteStr = atob(dataUrl.split(',')[1]);
-      const buf = new Uint8Array(byteStr.length);
-      for (let i = 0; i < byteStr.length; i++) {
-        buf[i] = byteStr.charCodeAt(i);
-      }
-      const blob = new Blob([buf], { type: 'image/png' });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = fileName;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function() {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
-      }, 1500);
-    } catch (err) {
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = fileName;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  }
-
-  function exportMonthPng() {
-    const refDate = addDays(activeMonday, 3);
-    const targetYear = refDate.getFullYear();
-    const targetMonth = refDate.getMonth();
-    const firstOfMonth = new Date(targetYear, targetMonth, 1);
-    const lastOfMonth = new Date(targetYear, targetMonth + 1, 0);
-
-    const totals = { dawn: 0, qt: 0, word: 0, proverbs: 0, thanks: 0, allClear: 0 };
-    for (let d = new Date(firstOfMonth.getTime()); d <= lastOfMonth; d = addDays(d, 1)) {
-      const mKey = fmtKey(getMonday(d));
-      const dayIdx = (d.getDay() + 6) % 7;
-      const dayKey = DAYS[dayIdx].key;
-      if (isChecked(storageKey(mKey, dayKey + '_dawn'))) totals.dawn++;
-      if (isChecked(storageKey(mKey, dayKey + '_qt'))) totals.qt++;
-      if (isChecked(storageKey(mKey, dayKey + '_word'))) totals.word++;
-      if (isChecked(storageKey(mKey, dayKey + '_proverbs'))) totals.proverbs++;
-      if (isChecked(storageKey(mKey, dayKey + '_thanks_am'))) totals.thanks++;
-      if (isChecked(storageKey(mKey, dayKey + '_thanks_pm'))) totals.thanks++;
-      if (isDayAllClear(mKey, dayKey)) totals.allClear++;
-    }
-
-    const W = 1080;
-    const H = 1080;
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.fillStyle = '#18181B';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '48px ' + activeFont.exportFont;
-    ctx.fillText((pageTitle.textContent || DEFAULT_TITLE).trim(), W / 2, 72);
-
-    ctx.fillStyle = '#71717A';
-    ctx.font = '600 22px ' + activeFont.exportFont;
-    ctx.fillText(targetYear + '년 ' + (targetMonth + 1) + '월 한 달 기록', W / 2, 118);
-
-    // Stats box
-    const bx = 64, bw = 952;
-    const statsList = [
-      { label: '새벽기도', val: totals.dawn },
-      { label: '큐티', val: totals.qt },
-      { label: '말씀', val: totals.word },
-      { label: '잠언', val: totals.proverbs },
-      { label: '감사', val: totals.thanks },
-      { label: '올클리어', val: totals.allClear + '일' }
-    ];
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 2.6;
-    roundRect(ctx, bx, 152, bw, 88, 18);
-    ctx.stroke();
-
-    const sSpan = bw / statsList.length;
-    statsList.forEach(function(it, idx) {
-      const cx = bx + sSpan * idx + sSpan / 2;
-      ctx.fillStyle = '#71717A';
-      ctx.font = '600 18px ' + activeFont.exportFont;
-      ctx.fillText(it.label, cx, 180);
-      ctx.fillStyle = activeColor.light;
-      ctx.font = '700 28px ' + activeFont.exportFont;
-      ctx.fillText(String(it.val), cx, 214);
-    });
-
-    // Calendar grid box
-    const gy = 266, gh = 740;
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 3;
-    roundRect(ctx, bx, gy, bw, gh, 22);
-    ctx.stroke();
-
-    const padX = 34, padTop = 30;
-    const gridW = bw - padX * 2;
-    const cellGap = 14;
-    const cellW = (gridW - cellGap * 6) / 7;
-    const startPad = (firstOfMonth.getDay() + 6) % 7;
-    const totalDays = lastOfMonth.getDate();
-    const numRows = Math.ceil((startPad + totalDays) / 7);
-    const headerH = 38;
-    const gridH = gh - padTop - headerH - 30;
-    const cellH = Math.min(96, (gridH - cellGap * (numRows - 1)) / numRows);
-
-    DAYS.forEach(function(d, idx) {
-      const cx = bx + padX + idx * (cellW + cellGap) + cellW / 2;
-      ctx.fillStyle = '#71717A';
-      ctx.font = '600 20px ' + activeFont.exportFont;
-      ctx.fillText(d.label, cx, gy + padTop + 12);
-    });
-
-    const grassColors = ['#F4F4F5', '#DCFCE7', '#DCFCE7', '#86EFAC', '#86EFAC', '#4ADE80', '#16A34A'];
-    for (let dayNum = 1; dayNum <= totalDays; dayNum++) {
-      const slot = startPad + (dayNum - 1);
-      const col = slot % 7;
-      const row = Math.floor(slot / 7);
-      const cx = bx + padX + col * (cellW + cellGap);
-      const cy = gy + padTop + headerH + row * (cellH + cellGap);
-
-      const dObj = new Date(targetYear, targetMonth, dayNum);
-      const mKey = fmtKey(getMonday(dObj));
-      const dKey = DAYS[col].key;
-      let done = 0;
-      DAILY_ITEMS.forEach(function(it) {
-        if (isChecked(storageKey(mKey, dKey + '_' + it.key))) done++;
-      });
-
-      ctx.fillStyle = grassColors[done] || '#F4F4F5';
-      roundRect(ctx, cx, cy, cellW, cellH, 16);
-      ctx.fill();
-
-      ctx.fillStyle = done >= 6 ? '#FFFFFF' : '#18181B';
-      ctx.textAlign = 'center';
-      ctx.font = '700 26px ' + activeFont.exportFont;
-      ctx.fillText(String(dayNum), cx + cellW / 2, cy + cellH / 2 - (done > 0 ? 10 : 0));
-
-      if (done > 0) {
-        ctx.fillStyle = done >= 6 ? '#ECFDF5' : '#15803D';
-        ctx.font = '600 16px ' + activeFont.exportFont;
-        ctx.fillText(done === 6 ? '★ 6/6' : done + '/6', cx + cellW / 2, cy + cellH / 2 + 18);
-      }
-    }
-
-    const mm = String(targetMonth + 1).padStart(2, '0');
-    downloadCanvasPng(canvas, '경건생활_' + targetYear + '-' + mm + '.png');
-  }
-
-  // 종합 표 참석 줄: X + 사유가 있으면 "제자반 (사유)"처럼 라벨 옆에 괄호로 붙여 그린다.
-  function drawAttendLabel(ctx, label, reason, rightX, y, availW) {
-    const BASE_SIZE = 21;
-    const MAX_REASON_SIZE = 19;
-    const MIN_REASON_SIZE = 13;
-    ctx.font = '500 ' + BASE_SIZE + 'px ' + activeFont.exportFont;
-    const labelW = ctx.measureText(label).width;
-    let reasonSize = MAX_REASON_SIZE;
-    let reasonText = '';
-    let reasonW = 0;
-
-    if (reason) {
-      reasonText = '(' + reason + ')';
-      const maxReasonW = availW - labelW;
-      const measure = function(txt) {
-        ctx.font = '400 ' + reasonSize + 'px ' + activeFont.exportFont;
-        return ctx.measureText(' ' + txt).width;
-      };
-      if (maxReasonW >= 24) {
-        reasonW = measure(reasonText);
-        while (reasonSize > MIN_REASON_SIZE && reasonW > maxReasonW) {
-          reasonSize -= 1;
-          reasonW = measure(reasonText);
-        }
-        if (reasonW > maxReasonW) {
-          let cut = reason;
-          while (cut.length > 0 && measure('(' + cut + '…)') > maxReasonW) cut = cut.slice(0, -1);
-          reasonText = '(' + cut + '…)';
-          reasonW = measure(reasonText);
-        }
-        if (reasonW > maxReasonW) {
-          reasonText = '';
-          reasonW = 0;
-        }
-      } else {
-        reasonText = '';
-      }
-    }
-
-    ctx.fillStyle = '#18181B';
-    ctx.textAlign = 'right';
-    ctx.font = '500 ' + BASE_SIZE + 'px ' + activeFont.exportFont;
-    ctx.fillText(label, rightX - reasonW, y);
-
-    if (reasonText) {
-      ctx.fillStyle = '#71717A';
-      ctx.textAlign = 'left';
-      ctx.font = '400 ' + reasonSize + 'px ' + activeFont.exportFont;
-      ctx.fillText(' ' + reasonText, rightX - reasonW, y);
-    }
-  }
-
-  function exportSheetPng() {
-    const weekKey = fmtKey(activeMonday);
-    const sundayDate = addDays(activeMonday, 6);
-    const W = 1080;
-    const H = 1080;
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    // White sheet background
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, W, H);
-
-    // Title
-    ctx.fillStyle = '#18181B';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '48px ' + activeFont.exportFont;
-    ctx.fillText((pageTitle.textContent || DEFAULT_TITLE).trim(), W / 2, 74);
-
-    ctx.fillStyle = '#71717A';
-    ctx.font = '600 21px ' + activeFont.exportFont;
-    ctx.fillText(fmtShort(activeMonday) + '(월) ~ ' + fmtShort(sundayDate) + '(일)', W / 2, 120);
-
-    // Top table
-    const tx = 56, ty = 156, tw = 968, rowH = 74, th = rowH * 7;
-    const dayColW = 106;
-    const itemAreaW = tw - dayColW;
-    const colW = itemAreaW / 6;
-
-    // Row dividers
-    ctx.strokeStyle = '#D4D4D8';
-    ctx.lineWidth = 1.6;
-    for (let i = 1; i < 7; i++) {
-      ctx.beginPath();
-      ctx.moveTo(tx, ty + rowH * i);
-      ctx.lineTo(tx + tw, ty + rowH * i);
-      ctx.stroke();
-    }
-
-    // Day column divider
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(tx + dayColW, ty);
-    ctx.lineTo(tx + dayColW, ty + th);
-    ctx.stroke();
-
-    // Outer rounded border
-    ctx.lineWidth = 3;
-    roundRect(ctx, tx, ty, tw, th, 22);
-    ctx.stroke();
-
-    // Fill rows
-    DAYS.forEach(function(day, rIdx) {
-      const cy = ty + rowH * rIdx + rowH / 2;
-      const dateObj = addDays(activeMonday, rIdx);
-
-      ctx.fillStyle = '#18181B';
-      ctx.textAlign = 'center';
-      ctx.font = '27px ' + activeFont.exportFont;
-      ctx.fillText(day.label, tx + dayColW / 2, cy - 10);
-
-      ctx.fillStyle = '#71717A';
-      ctx.font = '500 15px ' + activeFont.exportFont;
-      ctx.fillText(fmtShort(dateObj), tx + dayColW / 2, cy + 16);
-
-      DAILY_ITEMS.forEach(function(item, cIdx) {
-        const cx = tx + dayColW + colW * cIdx;
-        ctx.fillStyle = '#18181B';
-        ctx.textAlign = 'right';
-        ctx.font = '500 20px ' + activeFont.exportFont;
-        const labelX = cx + colW - 44;
-        ctx.fillText(item.label, labelX, cy + 1);
-
-        const bx = cx + colW - 36;
-        const by = cy - 10;
-        const bw = 22, bh = 20;
-        ctx.strokeStyle = '#18181B';
-        ctx.lineWidth = 2.2;
-        roundRect(ctx, bx, by, bw, bh, 5);
-        ctx.stroke();
-
-        if (isChecked(storageKey(weekKey, day.key + '_' + item.key))) {
-          drawSkyCheck(ctx, bx, by, bw, bh);
-        }
-      });
-    });
-
-    // Bottom Summary Table
-    const sy = 716, sh = 276, sLeftW = 190;
-    const sRowH = sh / 3;
-
-    ctx.strokeStyle = '#D4D4D8';
-    ctx.lineWidth = 1.6;
-    for (let i = 1; i < 3; i++) {
-      ctx.beginPath();
-      ctx.moveTo(tx + sLeftW, sy + sRowH * i);
-      ctx.lineTo(tx + tw, sy + sRowH * i);
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(tx + sLeftW, sy);
-    ctx.lineTo(tx + sLeftW, sy + sh);
-    ctx.stroke();
-
-    ctx.lineWidth = 3;
-    roundRect(ctx, tx, sy, tw, sh, 22);
-    ctx.stroke();
-
-    // 종합 title
-    ctx.fillStyle = '#18181B';
-    ctx.textAlign = 'center';
-    ctx.font = '28px ' + activeFont.exportFont;
-    ctx.fillText('종합', tx + sLeftW / 2, sy + 44);
-
-    // Exact Miffy image on canvas (safe against tainting)
-    try {
-      const miffyEl = dvId('miffyImg');
-      if (miffyEl && miffyEl.complete && miffyEl.naturalWidth > 0) {
-        const mw = 136;
-        const mh = mw * (miffyEl.naturalHeight / miffyEl.naturalWidth);
-        ctx.drawImage(miffyEl, tx + (sLeftW - mw) / 2, sy + 76, mw, mh);
-      }
-    } catch (e) {}
-
-    // Counts row
-    const counts = getCounts(weekKey);
-    const cList = [
-      { label: '새벽기도', val: counts.dawn },
-      { label: '큐티', val: counts.qt },
-      { label: '말씀', val: counts.word },
-      { label: '잠언', val: counts.proverbs },
-      { label: '감사', val: counts.thanks }
-    ];
-    const cSpan = (tw - sLeftW) / 5;
-    cList.forEach(function(item, idx) {
-      const cx = tx + sLeftW + cSpan * idx + cSpan / 2;
-      const cy = sy + sRowH / 2;
-      ctx.fillStyle = '#18181B';
-      ctx.textAlign = 'center';
-      ctx.font = '500 20px ' + activeFont.exportFont;
-      ctx.fillText(item.label + ' (    )', cx, cy);
-      ctx.fillStyle = activeColor.light;
-      ctx.font = '700 28px ' + activeFont.exportFont;
-      ctx.fillText(String(item.val), cx + (item.label.length * 9) + 4, cy + 1);
-    });
-
-    // Extra rows
-    const eSpan = (tw - sLeftW) / 3;
-
-    // 주중 모임 참석 O/X 줄
-    ATTEND_ITEMS.forEach(function(item, cIdx) {
-      const cx = tx + sLeftW + eSpan * cIdx + eSpan / 2;
-      const cy = sy + sRowH + sRowH / 2;
-      const state = getAttend(weekKey, item);
-      const rawReason = lsGet(attendReasonKey(weekKey, item.key)) || '';
-      const inlineReason = state === 'X' ? rawReason.trim() : '';
-      const colLeft = tx + sLeftW + eSpan * cIdx;
-
-      drawAttendLabel(ctx, item.label, inlineReason, cx - 4, cy - 6, (cx - 4) - (colLeft + 2));
-
-      ['O', 'X'].forEach(function(v, i) {
-        const on = state === v;
-        const bx2 = cx + 8 + i * 38;
-        const by2 = cy - 24;
-        const bw2 = 32, bh2 = 30;
-        ctx.fillStyle = on ? (v === 'O' ? '#E8F8F0' : '#FFEBF2') : '#FFFFFF';
-        ctx.strokeStyle = on ? (v === 'O' ? '#1E9E63' : '#E05286') : '#D4D4D8';
-        ctx.lineWidth = 2;
-        roundRect(ctx, bx2, by2, bw2, bh2, 15);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = on ? (v === 'O' ? '#1E9E63' : '#E05286') : '#A1A1AA';
-        ctx.textAlign = 'center';
-        ctx.font = '700 20px ' + activeFont.exportFont;
-        ctx.fillText(v, bx2 + bw2 / 2, cy - 9);
-      });
-
-    });
-
-    // 말씀암송 · 2청자리 줄
-    const cy3 = sy + sRowH * 2 + sRowH / 2;
-    EXTRA_ROW_2.forEach(function(item, cIdx) {
-      const cx = tx + sLeftW + eSpan * cIdx + eSpan / 2;
-      ctx.fillStyle = '#18181B';
-      ctx.textAlign = 'right';
-      ctx.font = '500 21px ' + activeFont.exportFont;
-      ctx.fillText(item.label, cx + 18, cy3 + 1);
-
-      const bx = cx + 28;
-      const by = cy3 - 10;
-      const bw = 22, bh = 20;
-      ctx.strokeStyle = '#18181B';
-      ctx.lineWidth = 2.2;
-      roundRect(ctx, bx, by, bw, bh, 5);
-      ctx.stroke();
-
-      if (isChecked(storageKey(weekKey, 'extra_' + item.key))) {
-        drawSkyCheck(ctx, bx, by, bw, bh);
-      }
-    });
-
-    const fileName = '경건생활_' + weekKey + '.png';
-    downloadCanvasPng(canvas, fileName);
-  }
-
-  dvId('prevWeek').addEventListener('click', function() {
-    activeMonday = addDays(activeMonday, -7);
-    render();
-  });
-
-  dvId('nextWeek').addEventListener('click', function() {
-    activeMonday = addDays(activeMonday, 7);
-    render();
-  });
-
-  goTodayBtn.addEventListener('click', function() {
-    activeMonday = new Date(currentMonday.getTime());
-    render();
-  });
-
-  dvId('saveImageBtn').addEventListener('click', exportSheetPng);
-  dvId('saveMonthImageBtn').addEventListener('click', exportMonthPng);
-
-  monthToggle.addEventListener('click', function() {
-    const willOpen = !monthDrawer.classList.contains('open');
-    monthDrawer.classList.toggle('open', willOpen);
-    monthToggle.classList.toggle('active', willOpen);
-    monthToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-    if (willOpen) renderMonthStats();
-  });
-
-  const styleToggle = dvId('styleToggle');
-  const styleDrawer = dvId('styleDrawer');
-  styleToggle.addEventListener('click', function() {
-    const willOpen = !styleDrawer.classList.contains('open');
-    styleDrawer.classList.toggle('open', willOpen);
-    styleToggle.classList.toggle('active', willOpen);
-    styleToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-  });
-
-  render();
-    }
-    return { init: init };
-  })();
-  var dvScope = null;
-  function renderDevotionTab() {
-    var wrap = el('div', { cls: 'dv-host' });
-    if (!dvScope) {
-      var tpl = document.getElementById('dv-tpl');
-      dvScope = tpl.content.firstElementChild.cloneNode(true);
-      wrap.appendChild(dvScope);
-      Devotion.init(dvScope);
-    } else {
-      wrap.appendChild(dvScope);
-    }
-    return wrap;
-  }
-
   /* ================= router / boot ================= */
   var TABS = [
-    { id: 'att', label: '출석' }, { id: 'registry', label: '교적부' }, { id: 'tasks', label: '임원 업무' }, { id: 'devotion', label: '경건생활' },
-    { id: 'dawn', label: '금새기' }, { id: 'visit', label: '심방·생일' }, { id: 'money', label: '회계·벌금' }, { id: 'events', label: '행사·수요' }
+    { id: 'att', label: '출석' }, { id: 'registry', label: '교적부' }, { id: 'tasks', label: '임원 업무' }, { id: 'birth', label: '생일' },
+    { id: 'dawn', label: '금새기' }, { id: 'visit', label: '심방' }, { id: 'money', label: '지원금' }, { id: 'events', label: '행사·수요' }
   ];
   function renderTabbar() {
     var bar = $('tabbar');
@@ -7580,7 +5931,7 @@ window.__churchAppBoot = function () {
         on: {
           click: function () {
             if (S.tab === t.id) return;
-            S.tab = t.id; ssSet('church_v29_tab', t.id); S.fineDraft = null; S.grantDraft = null; render();
+            S.tab = t.id; ssSet('church_v29_tab', t.id); S.fineDraft = null; S.grantDraft = null; S.parishDraft = null; render();
           }
         }
       }));
@@ -7591,7 +5942,7 @@ window.__churchAppBoot = function () {
     if (h) document.documentElement.style.setProperty('--top-h', h.offsetHeight + 'px');
   }
   function render() {
-    if (!TABS.some(function (t) { return t.id === S.tab; })) S.tab = 'att';
+    if (!TABS.some(function (t) { return t.id === S.tab; })) { S.tab = 'att'; ssSet('church_v29_tab', 'att'); }
     renderTabbar();
     syncTopH();
     var app = $('app');
@@ -7600,7 +5951,7 @@ window.__churchAppBoot = function () {
     if (S.tab === 'att') node = renderAttendanceTab();
     else if (S.tab === 'registry') node = renderRegistryTab();
     else if (S.tab === 'tasks') node = renderTasksTab();
-    else if (S.tab === 'devotion') node = renderDevotionTab();
+    else if (S.tab === 'birth') node = renderBirthdayTab();
     else if (S.tab === 'dawn') node = renderDawnTab();
     else if (S.tab === 'visit') node = renderVisitTab();
     else if (S.tab === 'money') node = renderMoneyTab();
