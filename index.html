@@ -82,6 +82,12 @@ button{cursor:pointer}
 .acc>summary::-webkit-details-marker{display:none}
 .acc>summary::after{content:'▸';margin-left:auto;flex:none;color:var(--faint);font-size:13px;transition:transform .15s}
 .acc[open]>summary::after{content:'▾';transform:none}
+/* v45: 구역 카드 헤더(아코디언 바) 상태 색 — v43 한눈에 패널과 같은 파스텔. 본문(.acc-body)은 흰 바탕 유지 */
+.acc.st-done{border-color:#c5e2cc}
+.acc.st-done>summary{background:#e7f4ea}
+.acc.st-none{border-color:#f3cfd5}
+.acc.st-none>summary{background:#fdecef}
+.acc.st-done>summary .sum-main small,.acc.st-done>summary::after,.acc.st-none>summary .sum-main small,.acc.st-none>summary::after{color:var(--quiet)}
 .sum-main{flex:1;min-width:0;font-weight:800;font-size:15px;overflow-wrap:anywhere}
 .sum-main small{display:block;font-size:11.5px;color:var(--faint);font-weight:600}
 .sum-meta{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:58%;font-size:12px;font-weight:700;color:var(--quiet)}
@@ -352,11 +358,14 @@ select.inp{padding:0 8px;font-size:15px;font-weight:600;background:#fff}
 .qt-seg-btn.on-none[aria-pressed="true"]{background:var(--fill);border-color:var(--line-strong);color:var(--ink)}
 .qt-seg-btn.on-unpaid[aria-pressed="true"]{background:#fbe4e8;border-color:#f3c4d6;color:#9e3c53}
 .qt-seg-btn.on-paid[aria-pressed="true"]{background:#4d6b57;border-color:#4d6b57;color:#fff}
-/* v30: 구역원 정보 모달 · 🐤 새신자 배지 */
+/* v30: 구역원 정보 모달 · 🐤 새가족 배지 */
 .mem-open{display:inline-flex;align-items:center;gap:4px;min-height:44px;max-width:100%;min-width:0;border:0;background:transparent;padding:0;text-align:left;color:inherit;font:inherit}
 .mem-open::after{content:'✎';font-size:11px;color:var(--faint);font-weight:600;flex:none;margin-left:1px}
 .mem-nm{font-weight:700;overflow-wrap:anywhere}
-.nb-badge{display:inline-flex;align-items:center;justify-content:center;min-height:20px;padding:0 5px;border-radius:999px;background:#fdf3d8;border:1px solid #f0dfa8;color:#7a5b12;font-size:12px;font-weight:800;white-space:nowrap;flex:none}
+.nb-badge{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:20px;padding:0 6px;border-radius:999px;background:#fdf3d8;border:1px solid #f0dfa8;color:#7a5b12;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none;line-height:1}
+.mname .mem-open{flex-wrap:wrap;row-gap:1px}
+.mname .mem-open::after{order:1}
+.mname .mem-open .nb-badge{order:2}
 .nb-toggle[aria-pressed="true"]{background:#fdf3d8;border-color:#f0dfa8;color:#7a5b12}
 /* v31: 심방계획 한눈에 · 구역 카드 개편 */
 .vp-stat-wrap .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1093,8 +1102,8 @@ window.__churchAppBoot = function () {
     fn();
   }
 
-  function accNode(key, summaryKids, bodyKids) {
-    var d = el('details', { cls: 'acc', open: !!S.open[key] }, [
+  function accNode(key, summaryKids, bodyKids, state) {
+    var d = el('details', { cls: 'acc' + (state === 'done' ? ' st-done' : state === 'none' ? ' st-none' : ''), open: !!S.open[key] }, [
       el('summary', null, summaryKids),
       el('div', { cls: 'acc-body' }, bodyKids)
     ]);
@@ -1120,7 +1129,15 @@ window.__churchAppBoot = function () {
   var BAPTISM_OPTS = ['세례', '입교', '학습', '유아세례', '미세례'];
   function memberIsNewbie(m) { return !!(m && (m.isNewbie === true || m.isNewbie === 'true')); }
   function memberAddress(m) { return str(m && (m.address || m.region)); }
-  function memberBadgeNode(m) { return memberIsNewbie(m) ? el('span', { cls: 'nb-badge', 'aria-label': '새신자' }, '🐤') : null; }
+  function memberBadgeNode(m) {
+    var nb = memberIsNewbie(m);
+    if (!nb && m && m.isNewbie === undefined) {
+      /* 출석·간식·심방 명단은 주보 레코드 복사본이라 isNewbie가 없어 교적부에서 찾아 표시 */
+      var src = loadMembers().filter(function (x) { return m.id ? x.id === m.id : x.name === m.name; })[0];
+      nb = memberIsNewbie(src);
+    }
+    return nb ? el('span', { cls: 'nb-badge', 'aria-label': '새가족' }, '🐤 새가족') : null;
+  }
   function memberOpenBtn(m) {
     return el('button', {
       type: 'button', cls: 'mem-open', 'aria-label': m.name + ' 정보 보기',
@@ -1144,7 +1161,7 @@ window.__churchAppBoot = function () {
       fCell.appendChild(o);
     });
     var isNewbie = memberIsNewbie(init);
-    var nbChip = el('button', { type: 'button', cls: 'chip nb-toggle', 'aria-pressed': isNewbie ? 'true' : 'false', 'aria-label': '새신자 여부', text: '🐤 새신자' });
+    var nbChip = el('button', { type: 'button', cls: 'chip nb-toggle', 'aria-pressed': isNewbie ? 'true' : 'false', 'aria-label': '새가족 여부', text: '🐤 새가족' });
     nbChip.addEventListener('click', function () { isNewbie = !isNewbie; nbChip.setAttribute('aria-pressed', isNewbie ? 'true' : 'false'); });
     var initBirthParts = birthParts(init.birthDate);
     var fBirth = el('input', { type: 'date', cls: 'inp', 'aria-label': '생년월일' });
@@ -1179,7 +1196,7 @@ window.__churchAppBoot = function () {
     card.appendChild(el('h3', null, existing ? '구역원 정보' : '구역원 추가'));
     card.appendChild(el('div', { cls: 'field' }, [el('label', null, '이름'), fName]));
     card.appendChild(el('div', { cls: 'field' }, [el('label', null, '교구 · 구역'), fCell]));
-    card.appendChild(el('div', { cls: 'field' }, [el('label', null, '새신자'), el('div', { cls: 'chips', style: 'margin-bottom:0' }, [nbChip])]));
+    card.appendChild(el('div', { cls: 'field' }, [el('label', null, '새가족'), el('div', { cls: 'chips', style: 'margin-bottom:0' }, [nbChip])]));
     card.appendChild(el('div', { cls: 'field-row' }, [
       el('div', { cls: 'field' }, [el('label', null, '생년월일'), fBirth]),
       el('div', { cls: 'field' }, [el('label', null, '연락처'), fPhone])
@@ -1534,7 +1551,7 @@ window.__churchAppBoot = function () {
         el('span', { cls: 'sum-main' }, [c.cellName, el('small', null, c.parishName + ' · ' + attRatio(st.present, st.total))]),
         el('span', { cls: 'sum-meta' }, meta)
       ];
-      var accEl = accNode(key, sum, body);
+      var accEl = accNode(key, sum, body, (st.present + st.absent) > 0 ? 'done' : 'none');
       accEl.dataset.attcell = c.cellId;
       wrap.appendChild(accEl);
     });
@@ -1694,7 +1711,7 @@ window.__churchAppBoot = function () {
             el('span', { cls: 'badge ok' }, '참석 ' + s.yes), el('span', { cls: 'badge bad' }, '불참 ' + s.no), el('span', { cls: 'badge neutral' }, '미응답 ' + s.blank)
           ])
         ];
-        var accEl = accNode(key, sum, body);
+        var accEl = accNode(key, sum, body, (s.yes + s.no) > 0 ? 'done' : 'none');
         accEl.dataset.precell = c.cellId;
         wrap.appendChild(accEl);
       });
@@ -2098,7 +2115,7 @@ window.__churchAppBoot = function () {
     /* --- 구성원 목록 --- */
     wrap.appendChild(el('div', { cls: 'card' }, [
       el('div', { cls: 'card-t', style: 'margin:0' }, ['명단 관리', el('span', { cls: 'sub' }, '부회장 이가희 · 2청 전체 명단 수시 업데이트'), el('span', { cls: 'badge neutral', style: 'margin-left:auto' }, '총 ' + members.length + '명')]),
-      el('p', { cls: 'hint', style: 'margin:6px 0 8px' }, '이름을 누르면 구역원 정보(주소 · 생년월일 · MBTI · 직업 · 세례유무 · 새신자)를 입력·수정할 수 있어요.'),
+      el('p', { cls: 'hint', style: 'margin:6px 0 8px' }, '이름을 누르면 구역원 정보(주소 · 생년월일 · MBTI · 직업 · 세례유무 · 새가족)를 입력·수정할 수 있어요.'),
       el('div', { cls: 'btn-row', style: 'margin-top:0' }, [
         el('button', { type: 'button', cls: 'btn small soft', text: '+ 구역원 추가', on: { click: function () { openMemberProfileModal(null); } } })
       ])
@@ -2597,8 +2614,8 @@ window.__churchAppBoot = function () {
       var list = membersInCell(c.cellId);
       var extraNames = dawn.records.filter(function (r) { return !loadMembers().some(function (m) { return m.name === r.name; }) && !list.some(function (m) { return m.name === r.name; }); }).map(function (r) { return r.name; });
       if (!list.length && !extraNames.length) return;
-      var cnt = { att: 0, abs: 0, blank: 0 };
-      list.forEach(function (m) { var r = findDawn(dawn, m.name); if (r && r.attended) cnt.att++; else if (r && r.absent) cnt.abs++; else cnt.blank++; });
+      var cnt = { att: 0, abs: 0, exp: 0, blank: 0 };
+      list.forEach(function (m) { var r = findDawn(dawn, m.name); if (r && r.expected) cnt.exp++; if (r && r.attended) cnt.att++; else if (r && r.absent) cnt.abs++; else cnt.blank++; });
       var rows = [el('div', { cls: 'btn-row', style: 'margin:0 0 6px' }, [el('button', {
         type: 'button', cls: 'btn small soft', text: '이 구역 카톡 복사', 'aria-label': c.cellName + ' 금새기 명단 카톡 복사',
         on: { click: function () { copyToClipboard(buildDawnCellText(c, loadDawn(d)), c.cellName + ' 금새기 명단을 복사했어요'); } }
@@ -2634,7 +2651,7 @@ window.__churchAppBoot = function () {
         return row;
       }));
       var sumNode = [el('span', { cls: 'sum-main' }, [c.cellName, el('small', null, c.parishName)]), el('span', { cls: 'sum-meta' }, [el('span', { cls: 'badge ok' }, '참석 ' + cnt.att), el('span', { cls: 'badge bad' }, '불참 ' + cnt.abs), el('span', { cls: 'badge neutral' }, '미확인 ' + cnt.blank)])];
-      var accEl = accNode('dawn-' + d + '-' + c.cellId, sumNode, rows);
+      var accEl = accNode('dawn-' + d + '-' + c.cellId, sumNode, rows, (cnt.exp + cnt.att + cnt.abs) > 0 ? 'done' : 'none');
       accEl.dataset.dawncell = c.cellId;
       wrap.appendChild(accEl);
     });
@@ -3366,13 +3383,15 @@ window.__churchAppBoot = function () {
           var nameSize = compact ? 26 : 30;
           var fName = fnt(800, nameSize);
           var nb = memberIsNewbie(m);
-          var nbW = nb ? nameSize + 8 : 0;
+          var fNb = fnt(800, compact ? 15 : 17);
+          var nbLabel = nb ? '🐤 새가족' : '';
+          var nbW = nb ? tw(nbLabel, fNb) + 8 : 0;
           var nameOut = ellipsis(str(m.name), fName, Math.max(40, maxW - nbW));
           var nameLine = Math.round(nameSize * 1.18);
           var nameCy = cpy + cph + (compact ? 5 : 7) + nameLine / 2;
           if (nameCy + nameLine / 2 > y2 + g.itemH - 4) nameCy = y2 + g.itemH - 4 - nameLine / 2;
           txt(nameOut, infoX, nameCy, fName, '#263129', 'left', 'middle');
-          if (nb) txt('🐤', infoX + tw(nameOut, fName) + 6, nameCy, fnt(700, nameSize - 4), '#7a5b12', 'left', 'middle');
+          if (nb) txt(nbLabel, infoX + tw(nameOut, fName) + 6, nameCy, fNb, '#7a5b12', 'left', 'middle');
         });
       }
 
@@ -4963,7 +4982,7 @@ window.__churchAppBoot = function () {
         var accEl = accNode('evb-' + ev.id + '-' + c.cellId, [
           el('span', { cls: 'sum-main' }, [c.cellName, el('small', null, g.name + ' · ' + members.length + '명')]),
           el('span', { cls: 'sum-meta' }, meta)
-        ], body);
+        ], body, (sum.present + sum.absent + sum.mixed) > 0 ? 'done' : 'none');
         accEl.dataset.evbulkcell = c.cellId;
         frag.appendChild(accEl);
       });
@@ -5251,7 +5270,7 @@ window.__churchAppBoot = function () {
       var accEl = accNode('ev-' + ev.id + '-' + c.cellId, [
         el('span', { cls: 'sum-main' }, [c.cellName, el('small', null, c.parishName + ' · ' + s.yes + '/' + row.members.length + '명')]),
         el('span', { cls: 'sum-meta' }, [el('span', { cls: 'badge ok' }, '참석 ' + s.yes), el('span', { cls: 'badge bad' }, '불참 ' + s.no), el('span', { cls: 'badge neutral' }, '미응답 ' + s.blank)])
-      ], body);
+      ], body, (s.yes + s.no) > 0 ? 'done' : 'none');
       accEl.dataset.evcell = c.cellId;
       wrap.appendChild(accEl);
     });
@@ -6105,7 +6124,7 @@ window.__churchAppBoot = function () {
       var cm = cellMap[cellOf(m)];
       return [m.name, cm ? cm.cellName : '', cm ? cm.parishName : '', memberRoleOf(m), memberGenderOf(m),
         str(m.phone), memberAddress(m), str(m.job), str(m.mbti), str(m.baptism), str(m.memo),
-        memberIsNewbie(m) ? '새신자' : ''].join(' ').toLowerCase();
+        memberIsNewbie(m) ? '새가족' : ''].join(' ').toLowerCase();
     }
     function regMatch(m, q) {
       var hay = regHay(m), hay2 = hay.replace(/\s+/g, '');
