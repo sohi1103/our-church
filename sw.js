@@ -4,7 +4,7 @@
    - 교회 데이터는 캐시하지 않는다(로그인 후 Firestore 가 자체 오프라인 캐시를 맡는다).
    CACHE_VERSION 은 build_pwa.py 가 내용 해시로 바꿔 넣는다. */
 const CACHE_PREFIX = 'church-pwa-';
-const CACHE_VERSION = CACHE_PREFIX + '49ac1273b3';
+const CACHE_VERSION = CACHE_PREFIX + '409e79d377';
 const SHELL = [
   './',
   './index.html',

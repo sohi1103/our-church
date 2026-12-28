@@ -459,6 +459,8 @@ select.inp{padding:0 8px;font-size:15px;font-weight:600;background:#fff}
 .reg-meta .r-birth{color:var(--pink-ink);font-weight:800}
 .reg-meta .miss{color:var(--faint);font-weight:600}
 .reg-note{font-size:12.5px;color:var(--faint);font-weight:600;margin:2px 2px 4px}
+/* v46: 교적부 명단 카톡 복사 버튼 */
+.reg-copy{margin:2px 0 0}
 /* v43: 교적부 검색 바 맨 위 · 검색 결과 바로 아래에 펼쳐 보임 */
 .reg-search-card{padding:10px 12px}
 .reg-search-card .reg-search{margin:0}
@@ -5989,6 +5991,77 @@ window.__churchAppBoot = function () {
   }
 
   /* ================= v39: TAB 교적부 ================= */
+  /* v46: 교적부 명단 카톡 복사 — 가나다순(nameChunks) 5명씩 한 줄, 공백 1칸, 기호 없음
+     · 구역만: *이소희 구역 (12명) + 이름 줄들
+     · 교구:   *박경수 교구 (36명)  빈 줄  구역명 (13명) + 이름 줄들 …
+     · 전체:   모든 교구를 순서대로 (교구 블록 사이 빈 줄) */
+  function regMemberNames(list) {
+    return sortNamesKR((list || []).map(function (m) { return str(m.name); }));
+  }
+  function regCellBlock(c, list) {
+    var names = regMemberNames(list);
+    if (!names.length) return [];
+    return [c.cellName + ' (' + names.length + '명)'].concat(nameChunks(names, 5));
+  }
+  function buildRegistryKakaoText(parishId, cellId) {
+    var all = loadMembers();
+    var groups = loadGroups();
+    var cells = allCells();
+    var cellMap = {};
+    cells.forEach(function (c) { cellMap[c.cellId] = c; });
+    function inCell(c) {
+      return all.filter(function (m) { return (cellMap[m.cellId] ? m.cellId : '__none') === c.cellId; });
+    }
+    if (cellId && cellId !== 'all') {
+      var sc = cellMap[cellId];
+      if (!sc) return '';
+      var sn = regMemberNames(inCell(sc));
+      return ['*' + sc.cellName + ' (' + sn.length + '명)'].concat(nameChunks(sn, 5)).join('\n');
+    }
+    var out = [];
+    groups.forEach(function (g) {
+      if (parishId && parishId !== 'all' && g.id !== parishId) return;
+      var blocks = [];
+      var total = 0;
+      cells.forEach(function (c) {
+        if (c.parishId !== g.id) return;
+        var ms = inCell(c);
+        if (!ms.length) return;
+        total += ms.length;
+        blocks.push(regCellBlock(c, ms).join('\n'));
+      });
+      if (!blocks.length) return;
+      if (out.length) out.push('');
+      out.push('*' + g.name + ' (' + total + '명)');
+      blocks.forEach(function (b) { out.push(''); out.push(b); });
+    });
+    /* 구역이 없는 교적이 있을 때만 전체 교구 끝에 */
+    if (!parishId || parishId === 'all') {
+      cells.forEach(function (c) {
+        if (c.parishId !== '__none') return;
+        var ms = inCell(c);
+        if (!ms.length) return;
+        out.push('');
+        out.push(regCellBlock(c, ms).join('\n'));
+      });
+    }
+    return out.join('\n');
+  }
+  function regCopyScope() {
+    if (S.regCell !== 'all') {
+      var cells = allCells();
+      for (var i = 0; i < cells.length; i++) {
+        if (cells[i].cellId === S.regCell) return { key: cells[i].cellId, label: cells[i].cellName + ' 명단' };
+      }
+    }
+    if (S.regParish !== 'all') {
+      var groups = loadGroups();
+      for (var j = 0; j < groups.length; j++) {
+        if (groups[j].id === S.regParish) return { key: groups[j].id, label: groups[j].name + ' 명단' };
+      }
+    }
+    return { key: 'all', label: '전체 명단' };
+  }
   function memberRoleOf(m) { return str(m && m.role).trim(); }
   function memberGenderOf(m) { return str(m && m.gender).trim(); }
   function regCompleteness(list) {
@@ -6102,6 +6175,20 @@ window.__churchAppBoot = function () {
       });
       filterCard.appendChild(cc);
     }
+    /* v46: 지금 고른 범위(전체 교구 · 교구 · 구역)의 명단을 카톡에 붙여넣을 수 있게 복사 */
+    var copyScope = regCopyScope();
+    filterCard.appendChild(el('button', {
+      type: 'button', cls: 'btn soft block reg-copy', text: copyScope.label + ' 카톡 복사',
+      'aria-label': copyScope.label + ' 카톡 복사 (한 줄에 5명씩)',
+      ds: { regcopy: copyScope.key },
+      on: {
+        click: function () {
+          var txt = buildRegistryKakaoText(S.regParish, S.regCell);
+          if (!txt) { toast('복사할 명단이 없어요'); return; }
+          copyToClipboard(txt, copyScope.label + '을 복사했어요');
+        }
+      }
+    }));
     var missDet = el('details', { cls: 'sp reg-miss', open: !!S.regMiss });
     missDet.appendChild(el('summary', null, [
       el('span', { cls: 'sp-t' }, '미입력만 모아 보기'),
