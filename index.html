@@ -512,6 +512,51 @@ select.inp{padding:0 8px;font-size:15px;font-weight:600;background:#fff}
 .fb-sum-count.on{background:var(--accent-soft);color:var(--accent-deep)}
 .fb-sum-names{flex:1 1 120px;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
 .fb-sum-names.off{color:var(--faint);font-weight:600}
+/* v48: 행사·수요 › 체크리스트 (한눈에 요약 표 + 구역별 체크 카드) */
+.ck-empty-t{font-size:14.5px;font-weight:800;color:var(--ink);margin:2px 0 0}
+.ck-empty-ex{font-size:13px;color:var(--quiet);font-weight:600;margin:4px 0 0}
+.ck-head .chips{margin-bottom:0}
+.ck-item-chip{max-width:100%;min-width:0;white-space:normal;padding:5px 12px;text-align:left}
+.ck-chip-t{min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
+.chip.ck-add{border-style:dashed;color:var(--accent-deep);background:#fff}
+.ck-bar{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.ck-bar-name{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--ink);line-height:1.3;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.ck-bar .btn{flex:none;padding:0 10px}
+.ck-mov{margin-top:0;border-top:0}
+.ck-mwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:6px;min-width:0;background:#fff}
+.ck-mtab{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;font-weight:700}
+.ck-m-corner{position:sticky;left:0;z-index:3;background:var(--fill);min-width:78px;width:78px;max-width:78px;height:44px;padding:0 7px;text-align:left;font-size:11.5px;font-weight:800;color:var(--quiet);white-space:nowrap;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.ck-m-ith{min-width:74px;padding:0;background:var(--fill);border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}
+.ck-m-ith:last-child,.ck-m-td:last-child{border-right:0}
+.ck-m-ith.is-sel{background:var(--accent);border-bottom-color:var(--accent);border-right-color:var(--accent)}
+.ck-m-hbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:4px 5px;border:0;background:transparent;font-size:11.5px;font-weight:800;color:var(--quiet);line-height:1.25;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center;-webkit-appearance:none;appearance:none}
+.ck-m-ith.is-sel .ck-m-hbtn{color:#fff}
+.ck-m-parish{position:sticky;left:0;z-index:3;background:var(--fill);height:30px;padding:0 7px;text-align:left;font-size:11.5px;font-weight:800;color:var(--accent-deep);white-space:nowrap;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.ck-m-pfill{background:var(--fill);height:30px;border-bottom:1px solid var(--line)}
+.ck-m-rowh{position:sticky;left:0;z-index:2;background:#fff;min-width:78px;width:78px;max-width:78px;height:44px;padding:0 7px;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.ck-m-rh{display:flex;align-items:baseline;gap:3px;min-width:0;overflow:hidden}
+.ck-m-rh b{min-width:0;font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-m-rh small{flex:none;font-size:10.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+.ck-m-td{padding:3px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;vertical-align:middle}
+.ck-m-td.is-sel{background:var(--accent-soft)}
+.ck-mtab tr:last-child .ck-m-rowh,.ck-mtab tr:last-child .ck-m-td{border-bottom:0}
+.ck-m-cell{display:flex;align-items:center;justify-content:center;width:100%;min-width:52px;min-height:44px;border-radius:9px;border:1px solid #f3cfd5;background:#fdecef;color:#b43c54;font-size:12px;font-weight:800;padding:0 3px;white-space:nowrap;-webkit-appearance:none;appearance:none}
+.ck-m-cell.ok{border-color:#c5e2cc;background:#e7f4ea;color:#1f6a3f}
+.ck-m-cell.na{border-color:var(--line);background:var(--fill);color:var(--faint)}
+.ck-m-cell:active{filter:brightness(.97)}
+.ck-m-legend-hint{color:var(--faint);font-weight:600}
+.ck-sec{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:12px 2px 6px;min-width:0}
+.ck-sec-t{font-size:13.5px;font-weight:800;color:var(--accent-deep)}
+.ck-sec-sub{font-size:12px;color:var(--faint);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.ck-mname{flex:1;min-width:0;font-size:14px;font-weight:700}
+.ck-mname .mem-open{flex-wrap:wrap;row-gap:1px}
+.ck-seg{display:flex;gap:4px;flex:none}
+.ck-seg-btn{min-height:44px;min-width:56px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12.5px;font-weight:800;color:var(--faint);white-space:nowrap;-webkit-appearance:none;appearance:none}
+.ck-seg-btn.on-done[aria-pressed="true"]{background:#4d6b57;border-color:#4d6b57;color:#fff}
+.ck-seg-btn.on-todo[aria-pressed="true"]{background:#fbe4e8;border-color:#f3c4d6;color:#8e3349}
+.ck-mrow{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--line);min-width:0}
+.ck-mrow:last-child{border-bottom:0}
+.ck-copyfoot{margin-top:10px}
 /* ===== PWA gate: 로그인 전 화면(설정 대기·로그인·불러오기)과 동기화 상태 줄 =====
    로그인 전에는 교회 데이터·탭을 아예 그리지 않는다: body.gate-open 이면 .top/.main 숨김 */
 body.gate-open .top, body.gate-open .main { display: none !important; }
@@ -776,7 +821,8 @@ window.__churchAppBoot = function () {
     verse: 'church_memory_verse_', visitPlan: 'church_visit_plan_', bday: 'church_birthday_',
     events: 'church_events', eventList: 'church_event_survey_list', eventResp: 'church_event_survey_',
     snacks: 'church_snack_items', qt: 'church_qt_books_', qtMembers: 'church_qt_books_members_', qtAccount: 'church_qt_account', always: 'church_always_memo_',
-    retreats: 'church_retreats'
+    retreats: 'church_retreats',
+    checklists: 'church_checklists'
   };
 
   /* ================= toast / modal / clipboard ================= */
@@ -1064,6 +1110,8 @@ window.__churchAppBoot = function () {
     grantDraft: null,
     parishDraft: null,
     eventSub: ssGet('church_v29_eventsub') || 'event',
+    checkItem: '',
+    checkMatrixOpen: true,
     eventId: '',
     eventDay: '',
     eventParish: '',
@@ -6033,16 +6081,427 @@ window.__churchAppBoot = function () {
     return wrap;
   }
 
+  /* ================= v48: 행사·수요 › 구역별 체크리스트 =================
+     저장: church_checklists 한 키에 JSON 배열
+       [{ id, title, createdAt, checks: { [memberId]: 'done' | 'todo' } }]
+     · 완료는 checks[id] === 'done'만 센다(빈 값·'todo'는 미완료).
+     · 명단은 church_members를 membersInCell()로 그대로 읽어 추가·이동·삭제가 자동 반영된다.
+     · 항목이 없을 때(첫 로드 포함)는 아무것도 저장하지 않고 빈 안내만 보여 준다. */
+  function loadChecklists() {
+    var raw = lsJSON(KEY.checklists, []);
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    raw.forEach(function (it) {
+      if (!it || typeof it !== 'object' || !str(it.id)) return;
+      var checks = {};
+      if (it.checks && typeof it.checks === 'object' && !Array.isArray(it.checks)) {
+        Object.keys(it.checks).forEach(function (mid) {
+          var v = it.checks[mid];
+          if (v === 'done' || v === 'todo') checks[mid] = v;
+        });
+      }
+      out.push({ id: str(it.id), title: str(it.title), createdAt: str(it.createdAt), checks: checks });
+    });
+    return out;
+  }
+  function saveChecklists(list) { return lsSetJSON(KEY.checklists, list); }
+  function checklistObj(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function checklistsCells() {
+    return allCells().filter(function (c) { return c.parishId !== '__none'; });
+  }
+  function checklistMemberDone(item, mid) { return !!(item && item.checks && item.checks[mid] === 'done'); }
+  function checklistCellStats(item, cellId) {
+    var ms = membersInCell(cellId), done = 0;
+    ms.forEach(function (m) { if (checklistMemberDone(item, m.id)) done++; });
+    return { done: done, total: ms.length, todo: ms.length - done };
+  }
+  function checklistTotals(item, cells) {
+    var o = { done: 0, total: 0, todo: 0, doneCells: 0, activeCells: 0 };
+    (cells || checklistsCells()).forEach(function (c) {
+      var st = checklistCellStats(item, c.cellId);
+      if (!st.total) return;
+      o.activeCells++;
+      o.done += st.done; o.total += st.total;
+      if (st.done === st.total) o.doneCells++;
+    });
+    o.todo = o.total - o.done;
+    return o;
+  }
+  function checklistCellShort(c) { return str(c.cellName).replace(/\s+구역\s*$/, '').trim() || str(c.cellName); }
+  function addChecklistItem(title) {
+    var list = loadChecklists();
+    var it = { id: uid('ck'), title: title, createdAt: new Date().toISOString(), checks: {} };
+    list.push(it);
+    saveChecklists(list);
+    S.checkItem = it.id;
+    return it;
+  }
+  function renameChecklistItem(id, title) {
+    var list = loadChecklists();
+    var it = checklistObj(list, id);
+    if (!it) return false;
+    it.title = title;
+    saveChecklists(list);
+    return true;
+  }
+  function deleteChecklistItem(id) {
+    var list = loadChecklists().filter(function (x) { return x.id !== id; });
+    saveChecklists(list);
+    if (S.checkItem === id) S.checkItem = list.length ? list[0].id : '';
+    return list;
+  }
+  function setChecklistMember(itemId, memberId, state) {
+    var list = loadChecklists();
+    var it = checklistObj(list, itemId);
+    if (!it) return false;
+    var v = state === 'done' ? 'done' : 'todo';
+    if (it.checks[memberId] === v) return false;
+    it.checks[memberId] = v;
+    saveChecklists(list);
+    return true;
+  }
+  function setChecklistCellAll(itemId, cellId, mode) {
+    var list = loadChecklists();
+    var it = checklistObj(list, itemId);
+    if (!it) return 0;
+    var ms = membersInCell(cellId);
+    if (mode === 'done') ms.forEach(function (m) { it.checks[m.id] = 'done'; });
+    else ms.forEach(function (m) { delete it.checks[m.id]; });
+    saveChecklists(list);
+    return ms.length;
+  }
+  /* 카톡 1 — 선택한 항목 하나: 구역별 완료/미완료 인원수 + 미완료 명단 */
+  function buildChecklistItemText(item, cells) {
+    cells = cells || checklistsCells();
+    var tot = checklistTotals(item, cells);
+    var groups = loadGroups();
+    var lines = ['*' + item.title + ' 체크리스트', '완료 ' + tot.doneCells + '/' + tot.activeCells + '구역 · ' + tot.done + '/' + tot.total + '명 · 미완료 ' + tot.todo + '명'];
+    groups.forEach(function (g) {
+      var rows = cells.filter(function (c) { return c.parishId === g.id && membersInCell(c.cellId).length; });
+      if (!rows.length) return;
+      var block = [];
+      rows.forEach(function (c) {
+        var ms = membersInCell(c.cellId);
+        var st = checklistCellStats(item, c.cellId);
+        var head = '*' + c.cellName.replace(/\s+/g, '') + ' ';
+        if (st.done === st.total) { block.push(head + st.total + '/' + st.total + ' 완료'); return; }
+        block.push(head + st.done + '/' + st.total + ' · 미완료 ' + st.todo + '명');
+        var names = sortNamesKR(ms.filter(function (m) { return !checklistMemberDone(item, m.id); }).map(function (m) { return str(m.name); }));
+        var chunks = nameChunks(names, 5);
+        if (chunks.length) {
+          block.push('- 미완료: ' + chunks[0]);
+          for (var i = 1; i < chunks.length; i++) block.push('  ' + chunks[i]);
+        }
+      });
+      if (!block.length) return;
+      lines.push('');
+      lines.push('■ ' + g.name);
+      block.forEach(function (l) { lines.push(l); });
+    });
+    return lines.join('\n');
+  }
+  /* 카톡 2 — 전체 현황: 항목별·구역별 완료/총원 + 완료/미완료 요약 */
+  function buildChecklistOverviewText(list, cells) {
+    list = list || loadChecklists();
+    cells = cells || checklistsCells();
+    var groups = loadGroups();
+    var lines = ['*체크리스트 전체 현황'];
+    list.forEach(function (item) {
+      var tot = checklistTotals(item, cells);
+      lines.push('');
+      lines.push('[' + item.title + ']');
+      lines.push('완료 ' + tot.doneCells + '/' + tot.activeCells + '구역 · ' + tot.done + '/' + tot.total + '명 · 미완료 ' + tot.todo + '명');
+      groups.forEach(function (g) {
+        var rows = cells.filter(function (c) { return c.parishId === g.id && membersInCell(c.cellId).length; });
+        if (!rows.length) return;
+        lines.push('■ ' + g.name);
+        rows.forEach(function (c) {
+          var st = checklistCellStats(item, c.cellId);
+          lines.push('· ' + c.cellName.replace(/\s+/g, '') + ' ' + st.done + '/' + st.total);
+        });
+      });
+    });
+    return lines.join('\n');
+  }
+  function openChecklistItemModal(existing) {
+    var m = $('modal'); m.textContent = '';
+    var tIn = el('input', { type: 'text', cls: 'inp', placeholder: '예: 겨울수련회 신청', 'aria-label': '체크리스트 항목 이름', maxlength: '30', autocomplete: 'off' });
+    tIn.value = existing ? existing.title : '';
+    var cancel = el('button', { type: 'button', cls: 'btn', text: '취소', on: { click: closeModal } });
+    var save = el('button', {
+      type: 'button', cls: 'btn primary', text: existing ? '저장' : '추가',
+      on: {
+        click: function () {
+          var title = tIn.value.trim();
+          if (!title) { toast('항목 이름을 적어 주세요'); try { tIn.focus(); } catch (e) {} return; }
+          if (existing) { renameChecklistItem(existing.id, title); toast('항목 이름을 바꿨어요'); }
+          else { addChecklistItem(title); toast('‘' + title + '’ 항목을 추가했어요'); }
+          closeModal(); render();
+        }
+      }
+    });
+    tIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save.click(); } });
+    m.appendChild(el('div', { cls: 'modal-card cal-form-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': existing ? '체크리스트 항목 이름 수정' : '새 체크리스트 항목' }, [
+      el('h3', null, existing ? '항목 이름 수정' : '새 체크리스트 항목'),
+      el('p', { cls: 'hint', style: 'margin:0 0 8px' }, '예: 겨울수련회 신청, 회비 납부, 단체티'),
+      tIn,
+      el('div', { cls: 'modal-actions', style: 'margin-top:12px' }, [cancel, save])
+    ]));
+    m.hidden = false;
+    setTimeout(function () { try { tIn.focus(); } catch (e) {} }, 80);
+  }
+  function checklistChip(item, isSel) {
+    return el('button', {
+      type: 'button', cls: 'chip ck-item-chip', 'aria-pressed': isSel ? 'true' : 'false',
+      'aria-label': item.title + ' 체크리스트' + (isSel ? ' (선택됨)' : ''),
+      ds: { ckitem: item.id },
+      on: { click: function () { if (S.checkItem === item.id) return; S.checkItem = item.id; render(); } }
+    }, [el('span', { cls: 'ck-chip-t' }, item.title)]);
+  }
+  function checklistCellCard(item, c) {
+    var ms = membersInCell(c.cellId);
+    var st = checklistCellStats(item, c.cellId);
+    var full = st.total > 0 && st.done === st.total;
+    var state = st.total === 0 ? '' : (full ? 'done' : 'none');
+    var key = 'ck-' + item.id + '-' + c.cellId;
+    var meta = st.total === 0
+      ? [el('span', { cls: 'badge neutral' }, '명단 없음')]
+      : (full ? [el('span', { cls: 'badge ok' }, '완료 ✓')] : [el('span', { cls: 'badge bad' }, '미완료 ' + st.todo + '명')]);
+    var sum = [
+      el('span', { cls: 'sum-main' }, [c.cellName, el('small', null, c.parishName + ' · 완료 ' + st.done + '/' + st.total + '명')]),
+      el('span', { cls: 'sum-meta' }, meta)
+    ];
+    var tools = el('div', { cls: 'btn-row', style: 'margin:4px 0 6px' }, [
+      el('button', {
+        type: 'button', cls: 'btn small soft', text: '전체 완료', ds: { ckall: c.cellId },
+        'aria-label': c.cellName + ' ' + item.title + ' 전체 완료',
+        on: {
+          click: function () {
+            if (!ms.length) { toast('이 구역에는 명단이 없어요'); return; }
+            setChecklistCellAll(item.id, c.cellId, 'done');
+            toast(c.cellName + ' 전체 완료로 표시했어요');
+            render();
+          }
+        }
+      }),
+      el('button', {
+        type: 'button', cls: 'btn small', text: '전체 초기화', ds: { ckreset: c.cellId },
+        'aria-label': c.cellName + ' ' + item.title + ' 전체 초기화',
+        on: {
+          click: function () {
+            if (!ms.length) return;
+            askConfirm('체크를 초기화할까요?', c.cellName + '의 ‘' + item.title + '’ 체크를 모두 지워요.', '초기화', function () {
+              setChecklistCellAll(item.id, c.cellId, 'reset');
+              toast(c.cellName + ' 체크를 초기화했어요');
+              render();
+            }, true);
+          }
+        }
+      })
+    ]);
+    var body = [tools];
+    if (!ms.length) body.push(el('p', { cls: 'hint' }, '이 구역에는 아직 명단이 없어요. 교적부에서 추가하면 자동으로 보여요.'));
+    ms.forEach(function (m) {
+      var done = checklistMemberDone(item, m.id);
+      var seg = el('div', { cls: 'ck-seg', role: 'group', 'aria-label': m.name + ' ' + item.title + ' 완료 여부' });
+      seg.appendChild(el('button', {
+        type: 'button', cls: 'ck-seg-btn on-done', 'aria-pressed': done ? 'true' : 'false', text: '완료',
+        ds: { ckmember: m.id, ckstate: 'done' },
+        on: { click: function () { if (done) return; setChecklistMember(item.id, m.id, 'done'); render(); } }
+      }));
+      seg.appendChild(el('button', {
+        type: 'button', cls: 'ck-seg-btn on-todo', 'aria-pressed': done ? 'false' : 'true', text: '미완료',
+        ds: { ckmember: m.id, ckstate: 'todo' },
+        on: { click: function () { if (!done) return; setChecklistMember(item.id, m.id, 'todo'); render(); } }
+      }));
+      body.push(el('div', { cls: 'ck-mrow' }, [el('div', { cls: 'ck-mname' }, [memberOpenBtn(m)]), seg]));
+    });
+    var accEl = accNode(key, sum, body, state);
+    accEl.id = 'ckcard-' + c.cellId;
+    accEl.dataset.ckcard = c.cellId;
+    return accEl;
+  }
+  function renderChecklistMatrix(list, sel, cells) {
+    var tot = checklistTotals(sel, cells);
+    var card = el('div', { cls: 'card ck-matrix-card' });
+    var det = el('details', { cls: 'ov ck-mov', open: S.checkMatrixOpen ? true : false });
+    det.addEventListener('toggle', function () { S.checkMatrixOpen = det.open; });
+    var countCls = tot.activeCells && tot.doneCells === tot.activeCells ? ' all' : (tot.doneCells ? '' : ' off');
+    det.appendChild(el('summary', null, [
+      el('span', { cls: 'ov-t' }, '한눈에 요약 표'),
+      el('span', { cls: 'ov-count' + countCls }, '완료 ' + tot.doneCells + '/' + tot.activeCells + '구역'),
+      el('span', { cls: 'ov-chev', 'aria-hidden': 'true' }, '▸')
+    ]));
+    var body = el('div', { cls: 'ov-body ck-mbody' });
+    body.appendChild(el('div', { cls: 'ov-legend' }, [
+      el('span', { cls: 'ov-lg' }, [el('i', { cls: 'on' }), '완료']),
+      el('span', { cls: 'ov-lg' }, [el('i', { cls: 'off' }), '미완료']),
+      el('span', { cls: 'ck-m-legend-hint' }, '칸을 누르면 아래 구역 카드가 열려요')
+    ]));
+    var wrapT = el('div', { cls: 'ck-mwrap' });
+    var tab = el('table', { cls: 'ck-mtab', 'aria-label': '구역별 체크리스트 한눈에 요약 표' });
+    var thead = el('thead');
+    var htr = el('tr');
+    htr.appendChild(el('th', { cls: 'ck-m-corner', scope: 'col' }, '구역'));
+    list.forEach(function (it) {
+      var isSel = it.id === sel.id;
+      var th = el('th', { cls: 'ck-m-ith' + (isSel ? ' is-sel' : ''), scope: 'col' });
+      th.appendChild(el('button', {
+        type: 'button', cls: 'ck-m-hbtn', 'aria-pressed': isSel ? 'true' : 'false',
+        'aria-label': it.title + ' 항목 선택', ds: { ckcol: it.id },
+        on: { click: function () { if (S.checkItem === it.id) return; S.checkItem = it.id; render(); } }
+      }, it.title));
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    tab.appendChild(thead);
+    var tbody = el('tbody');
+    loadGroups().forEach(function (g) {
+      var rows = cells.filter(function (c) { return c.parishId === g.id; });
+      if (!rows.length) return;
+      var ptr = el('tr', { cls: 'ck-m-pr' });
+      ptr.appendChild(el('th', { cls: 'ck-m-parish', scope: 'colgroup' }, g.name));
+      ptr.appendChild(el('td', { cls: 'ck-m-pfill', colspan: String(list.length) }));
+      tbody.appendChild(ptr);
+      rows.forEach(function (c) {
+        var ms = membersInCell(c.cellId);
+        var tr = el('tr');
+        tr.appendChild(el('th', { cls: 'ck-m-rowh', scope: 'row' }, [
+          el('div', { cls: 'ck-m-rh' }, [el('b', null, checklistCellShort(c)), el('small', null, '(' + ms.length + ')')])
+        ]));
+        list.forEach(function (it) {
+          var st = checklistCellStats(it, c.cellId);
+          var isSel = it.id === sel.id;
+          var cls = st.total === 0 ? ' na' : (st.done === st.total ? ' ok' : '');
+          var td = el('td', { cls: 'ck-m-td' + (isSel ? ' is-sel' : '') });
+          td.appendChild(el('button', {
+            type: 'button', cls: 'ck-m-cell' + cls, ds: { ckcell: c.cellId, ckitem: it.id },
+            'aria-label': c.cellName + ' ' + it.title + ' ' + st.done + '/' + st.total + '명 완료' + (st.todo ? ', 미완료 ' + st.todo + '명' : '') + ' — 눌러서 체크',
+            on: {
+              click: function () {
+                S.checkItem = it.id;
+                S.open['ck-' + it.id + '-' + c.cellId] = true;
+                render();
+                setTimeout(function () { scrollToNode('#ckcard-' + c.cellId); }, 40);
+              }
+            }
+          }, st.done + '/' + st.total));
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    });
+    tab.appendChild(tbody);
+    wrapT.appendChild(tab);
+    body.appendChild(wrapT);
+    body.appendChild(el('button', {
+      type: 'button', cls: 'btn small soft block ck-ovcopy', text: '전체 현황 카톡 복사', style: 'margin-top:8px',
+      'aria-label': '체크리스트 전체 현황 카톡 복사',
+      on: {
+        click: function () {
+          var l2 = loadChecklists();
+          if (!l2.length) { toast('복사할 체크리스트가 없어요'); return; }
+          copyToClipboard(buildChecklistOverviewText(l2, checklistsCells()), '전체 체크리스트 현황을 복사했어요');
+        }
+      }
+    }));
+    det.appendChild(body);
+    card.appendChild(det);
+    return card;
+  }
+  function renderChecklistView() {
+    var wrap = el('div');
+    var list = loadChecklists();
+    var cells = checklistsCells();
+    if (!list.length) {
+      var ec = el('div', { cls: 'card ck-empty' });
+      ec.appendChild(el('div', { cls: 'card-t' }, ['구역별 체크리스트']));
+      ec.appendChild(el('p', { cls: 'ck-empty-t' }, '아직 체크리스트 항목이 없어요.'));
+      ec.appendChild(el('p', { cls: 'ck-empty-ex' }, '예: 겨울수련회 신청, 회비 납부, 단체티'));
+      ec.appendChild(el('div', { cls: 'btn-col' }, [
+        el('button', {
+          type: 'button', cls: 'btn primary block ck-add-empty', text: '+ 항목 추가', 'aria-label': '체크리스트 항목 추가',
+          on: { click: function () { openChecklistItemModal(null); } }
+        })
+      ]));
+      wrap.appendChild(ec);
+      return wrap;
+    }
+    var sel = checklistObj(list, S.checkItem) || list[0];
+    S.checkItem = sel.id;
+
+    var head = el('div', { cls: 'card ck-head' });
+    head.appendChild(el('div', { cls: 'card-t' }, [
+      '구역별 체크리스트',
+      el('span', { cls: 'sub' }, '항목 ' + list.length + '개 · 구역 ' + cells.length + '개')
+    ]));
+    var chipRow = el('div', { cls: 'chips', role: 'group', 'aria-label': '체크리스트 항목 선택' });
+    list.forEach(function (it) { chipRow.appendChild(checklistChip(it, it.id === sel.id)); });
+    chipRow.appendChild(el('button', {
+      type: 'button', cls: 'chip ck-add', text: '+ 새 항목', 'aria-label': '새 체크리스트 항목 추가',
+      on: { click: function () { openChecklistItemModal(null); } }
+    }));
+    head.appendChild(chipRow);
+    head.appendChild(el('div', { cls: 'ck-bar' }, [
+      el('span', { cls: 'ck-bar-name' }, sel.title),
+      el('button', {
+        type: 'button', cls: 'btn small soft', text: '이름 수정', 'aria-label': sel.title + ' 항목 이름 수정',
+        on: { click: function () { openChecklistItemModal(sel); } }
+      }),
+      el('button', {
+        type: 'button', cls: 'btn small danger', text: '삭제', 'aria-label': sel.title + ' 항목 삭제',
+        on: {
+          click: function () {
+            askConfirm('항목을 삭제할까요?', '‘' + sel.title + '’ 체크리스트와 체크한 내용이 모두 지워져요.', '삭제', function () {
+              deleteChecklistItem(sel.id);
+              toast('항목을 삭제했어요');
+              render();
+            }, true);
+          }
+        }
+      })
+    ]));
+    wrap.appendChild(head);
+
+    wrap.appendChild(renderChecklistMatrix(list, sel, cells));
+
+    var tot = checklistTotals(sel, cells);
+    wrap.appendChild(el('div', { cls: 'ck-sec' }, [
+      el('span', { cls: 'ck-sec-t' }, '구역별 체크'),
+      el('span', { cls: 'ck-sec-sub' }, sel.title + ' · 완료 ' + tot.done + '/' + tot.total + '명')
+    ]));
+    cells.forEach(function (c) { wrap.appendChild(checklistCellCard(sel, c)); });
+
+    wrap.appendChild(el('div', { cls: 'ck-copyfoot' }, [
+      el('button', {
+        type: 'button', cls: 'btn primary block ck-copy-foot', text: '카톡 복사 (미완료 명단 포함)',
+        'aria-label': sel.title + ' 체크리스트 카톡 복사',
+        on: {
+          click: function () {
+            var l2 = loadChecklists();
+            var fresh = checklistObj(l2, sel.id);
+            if (!fresh) { toast('항목을 찾을 수 없어요'); render(); return; }
+            copyToClipboard(buildChecklistItemText(fresh, checklistsCells()), fresh.title + ' 체크리스트를 복사했어요');
+          }
+        }
+      })
+    ]));
+    return wrap;
+  }
   function renderEventsTab() {
     var wrap = el('div');
     var sub = el('div', { cls: 'chips' });
-    [['event', '행사·수련회'], ['snack', '간식 수요'], ['qt', '큐티책'], ['always', '상시 메모']].forEach(function (v) {
+    [['event', '행사·수련회'], ['snack', '간식 수요'], ['qt', '큐티책'], ['always', '상시 메모'], ['check', '체크리스트']].forEach(function (v) {
       sub.appendChild(el('button', { type: 'button', cls: 'chip', 'aria-pressed': S.eventSub === v[0] ? 'true' : 'false', text: v[1], on: { click: function () { S.eventSub = v[0]; ssSet('church_v29_eventsub', v[0]); render(); } } }));
     });
     wrap.appendChild(sub);
     if (S.eventSub === 'event') wrap.appendChild(renderEventSurvey());
     else if (S.eventSub === 'snack') wrap.appendChild(renderSnackView());
     else if (S.eventSub === 'qt') wrap.appendChild(renderQtView());
+    else if (S.eventSub === 'check') wrap.appendChild(renderChecklistView());
     else wrap.appendChild(renderAlwaysView());
     return wrap;
   }
